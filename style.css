@@ -25,8 +25,8 @@ p{margin:0 0 1em;max-width:68ch}
 /* шапка */
 .top{border-bottom:3px solid var(--navy);background:var(--bg);position:sticky;top:0;z-index:5}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:12px}
-.brand{font-weight:700;color:var(--navy);text-decoration:none;letter-spacing:.06em;font-size:15px}
-.nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+.brand{font-weight:700;color:var(--navy);text-decoration:none;letter-spacing:.03em;font-size:15px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}
 .nav a{text-decoration:none;color:var(--ink);padding:10px 0}
 .nav a:hover,.nav a[aria-current]{color:var(--navy);text-decoration:underline}
 .tel{font-weight:700;color:var(--navy);text-decoration:none;white-space:nowrap}
@@ -83,3 +83,6 @@ ol.steps{padding-left:1.3em;max-width:68ch}ol.steps li{margin-bottom:.6em}
 @media(prefers-reduced-motion:no-preference){.card{animation:rise .5s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 .brand{display:inline-flex;align-items:center;gap:10px}
 .logo{width:40px;height:40px;flex:none}
+.top .wrap{gap:8px 20px}
+.top .nav{flex:0 1 auto;margin-left:auto}
+@media(min-width:761px){.brand span{display:none}}
