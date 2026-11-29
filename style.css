@@ -122,3 +122,5 @@ ol.steps{padding-left:1.3em;max-width:68ch}ol.steps li{margin-bottom:.6em}
 .cb-msg{min-height:1.4em;margin:8px 0 0;font-size:15px;color:var(--navy)}
 .sr,.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:760px){.top .nav a.msg{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;font-size:17px;font-weight:400;color:var(--ink)}}
+/* шапка: пункт «Підготуйтесь до угоди» (29.11.2026), щоб меню вміщалося в один рядок від 1180 px */
+@media(min-width:761px){.top .nav{gap:4px 10px;font-size:14px}.top .wrap{gap:8px 12px}.top .nav a.msg{padding:5px 10px}}
