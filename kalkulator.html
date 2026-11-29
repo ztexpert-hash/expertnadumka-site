@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Калькулятор податків з продажу та спадщини нерухомості 2026 — Експертна Думка</title>
+<title>Калькулятор податків з продажу та спадщини нерухомості 2026 - Експертна Думка</title>
 <meta name="description" content="Порахуйте ПДФО і військовий збір при продажу квартири, будинку, нежитлової нерухомості, при спадщині та даруванні. Ставки 2026 року за Податковим кодексом України.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,12 +45,13 @@
 <body>
 <header class="top"><div class="wrap">
  <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1e2a5a"/><text x="32" y="42" text-anchor="middle" font-family="IBM Plex Sans,Arial,sans-serif" font-weight="700" font-size="27" letter-spacing="1" fill="#fff">ЕД</text></svg><span>ТОВ «ЕКСПЕРТНА ДУМКА»</span></a>
- <nav class="nav" aria-label="Розділи">
+ <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span></span><span></span><span></span></button>
+ <nav class="nav" id="menu" aria-label="Розділи">
   <a href="kalkulator.html" aria-current="page">Калькулятор</a>
   <a href="notarius.html">Для нотаріуса</a>
   <a href="zemlia-bank-sud.html">Земля, банк, суд</a>
   <a href="zvit-2026-10.html">Ціни в оголошеннях</a>
-  <a href="index.html#kontakty">Контакти</a>
+  <a class="msg" href="viber://chat?number=%2B380979213772">Viber</a> <a class="msg" href="https://t.me/+380979213772">Telegram</a>
  </nav>
  <a class="tel" href="tel:+380979213772">+380 97 921 37 72</a>
 </div></header>
@@ -59,7 +60,7 @@
 <section class="band"><div class="wrap">
  <p class="kicker">Калькулятор · ставки 2026 року</p>
  <h1>Скільки податку заплатите з нерухомості</h1>
- <p class="lead">Продаж квартири чи будинку, нежитлової нерухомості, спадщина й дарування. Оберіть ситуацію, введіть суму — результат з'явиться одразу.</p>
+ <p class="lead">Продаж квартири чи будинку, нежитлової нерухомості, спадщина й дарування. Оберіть ситуацію, введіть суму - результат з'явиться одразу.</p>
 
  <div class="tabs" role="group" aria-label="Ситуація">
   <button class="tab" type="button" data-mode="sale" aria-pressed="true">Продаж житла</button>
@@ -75,26 +76,6 @@
 
  <div class="calc">
   <form id="f" onsubmit="return false">
-   <div class="fld" data-for="sale comm">
-    <label for="price">Ціна в договорі</label>
-    <div class="money"><input id="price" inputmode="decimal" autocomplete="off" placeholder="наприклад, 50000"><select id="cur" aria-label="Валюта"><option value="UAH">грн</option><option value="USD">$</option><option value="EUR">€</option></select></div>
-   </div>
-   <div class="fld">
-    <label for="ev" id="ev-label">Оціночна вартість (зі звіту оцінювача або довідки ФДМУ)</label>
-    <div class="money"><input id="ev" inputmode="decimal" autocomplete="off" placeholder="якщо невідома — залиште порожнім"><span class="lbl" id="ev-cur" style="align-self:center;margin:0">грн</span></div>
-    <p class="hint" id="ev-hint">Податок рахують від більшої з двох сум: ціни в договорі чи оціночної вартості.</p>
-   </div>
-   <div class="fld" id="rate-fld" hidden>
-    <label for="rate">Курс для розрахунку, грн за <span id="rate-cur">$</span></label>
-    <div class="seg" data-name="src" style="margin-bottom:8px">
-     <button type="button" data-v="nbu" aria-pressed="true">НБУ</button>
-     <button type="button" data-v="buy" aria-pressed="false">Банк купує</button>
-     <button type="button" data-v="sell" aria-pressed="false">Банк продає</button>
-    </div>
-    <input id="rate" inputmode="decimal" autocomplete="off">
-    <p class="hint" id="rate-hint">Курс підставляється автоматично; можна змінити вручну.</p>
-   </div>
-
    <div class="fld" data-for="sale">
     <span class="lbl">Як давно житло у вашій власності?</span>
     <div class="seg" data-name="own">
@@ -119,35 +100,69 @@
      <button type="button" data-v="4" aria-pressed="false">Нерезидент</button>
      <button type="button" data-v="5" aria-pressed="false">Пільгова категорія</button>
     </div>
-    <p class="hint" id="who-hint">Близькі родичі — 1-й і 2-й ступінь: батьки, діти, чоловік чи дружина, брати й сестри, бабусі й дідусі, онуки.</p>
+    <p class="hint" id="who-hint">Близькі родичі - 1-й і 2-й ступінь: батьки, діти, чоловік чи дружина, брати й сестри, бабусі й дідусі, онуки.</p>
    </div>
+   <div class="fld" data-for="sale comm">
+    <label for="price">Ціна в договорі</label>
+    <div class="money"><input id="price" inputmode="decimal" autocomplete="off" placeholder="наприклад, 50000"><select id="cur" aria-label="Валюта"><option value="UAH">грн</option><option value="USD">$</option><option value="EUR">€</option></select></div>
+   </div>
+   <div class="fld">
+    <label for="ev" id="ev-label">Оціночна вартість (зі звіту оцінювача або довідки ФДМУ)</label>
+    <div class="money"><input id="ev" inputmode="decimal" autocomplete="off" placeholder="якщо невідома - залиште порожнім"><span class="lbl" id="ev-cur" style="align-self:center;margin:0">грн</span></div>
+    <p class="hint" id="ev-hint">Податок рахують від більшої з двох сум: ціни в договорі чи оціночної вартості.</p>
+   </div>
+   <div class="fld" id="rate-fld" hidden>
+    <label for="rate">Курс для розрахунку, грн за <span id="rate-cur">$</span></label>
+    <div class="seg" data-name="src" style="margin-bottom:8px">
+     <button type="button" data-v="nbu" aria-pressed="true">НБУ</button>
+     <button type="button" data-v="buy" aria-pressed="false">Банк купує</button>
+     <button type="button" data-v="sell" aria-pressed="false">Банк продає</button>
+    </div>
+    <input id="rate" inputmode="decimal" autocomplete="off">
+    <p class="hint" id="rate-hint">Курс підставляється автоматично; можна змінити вручну.</p>
+   </div>
+
   </form>
 
   <aside class="res" aria-live="polite">
    <div class="card">
     <div class="hd"><b>РЕЗУЛЬТАТ</b><span id="r-mode">Продаж житла</span></div>
     <h3>Податки разом</h3>
-    <div class="big" id="r-total">—</div>
+    <div class="big" id="r-total">-</div>
     <p class="sub" id="r-sub">Введіть суму, щоб побачити розрахунок</p>
-    <div class="row"><span>База оподаткування</span><b class="num" id="r-base" style="font-size:24px">—</b></div>
-    <div class="row"><span id="r-pl">ПДФО</span><b class="num" id="r-p" style="font-size:24px">—</b></div>
-    <div class="row"><span id="r-vl">Військовий збір</span><b class="num" id="r-v" style="font-size:24px">—</b></div>
+    <div class="row"><span>База оподаткування</span><b class="num" id="r-base" style="font-size:24px">-</b></div>
+    <div class="row"><span id="r-pl">ПДФО</span><b class="num" id="r-p" style="font-size:24px">-</b></div>
+    <div class="row"><span id="r-vl">Військовий збір</span><b class="num" id="r-v" style="font-size:24px">-</b></div>
     <p class="why" id="r-why"></p>
     <p class="rateline" id="r-fx"></p>
     <div class="cta2">
-     <b>Податок рахують не нижче оціночної вартості.</b> Звіт оцінювача враховує стан і особливості саме вашого об'єкта — від 1 000 грн.<br>
-     <a class="tel" href="tel:+380979213772">+380 97 921 37 72</a> · <a href="notarius.html">як ми працюємо</a>
+     <p style="margin:0 0 12px">Довідка ФДМУ рахує «в середньому по району» і не бачить, що квартира потребує ремонту. Звіт оцінювача показує реальну ринкову вартість саме вашого об'єкта.</p>
+     <a class="btn" href="tel:+380979213772">Дізнатися вартість оцінки</a>
+     <p style="margin:10px 0 0;font-size:14px;color:var(--mute)">+380 97 921 37 72 · від 1 000 грн · <a href="notarius.html">як ми працюємо</a></p>
     </div>
    </div>
   </aside>
  </div>
 </div></section>
 
+<section class="band"><div class="wrap"><div class="frame" style="max-width:760px">
+ <form class="callback" novalidate>
+ <p class="cb-title">Передзвоніть мені - розкажемо, чи потрібен звіт і скільки він коштує</p>
+ <div class="cb-row">
+  <label class="sr" for="k-n">Ім'я</label><input id="k-n" name="name" autocomplete="name" placeholder="Ім'я" maxlength="80">
+  <label class="sr" for="k-p">Телефон</label><input id="k-p" name="phone" type="tel" autocomplete="tel" placeholder="Телефон" required maxlength="20">
+  <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+  <button class="btn" type="submit">Передзвоніть</button>
+ </div>
+ <p class="cb-msg" role="status"></p>
+</form>
+</div></div></section>
+
 <section class="band soft"><div class="wrap split">
  <div>
   <h2>Що враховує калькулятор</h2>
   <p>ПДФО і військовий збір за статтями 172 і 174 Податкового кодексу та п. 16-1 підрозд. 10 розд. XX (<a href="https://zakon.rada.gov.ua/laws/show/2755-17">zakon.rada.gov.ua</a>). Ставки звірено з кодексом у листопаді 2026 року.</p>
-  <p>Не враховує: внесок покупця до Пенсійного фонду (1%, якщо покупець купує житло не вперше), державне мито та плату нотаріусу — їх уточнюйте в нотаріуса.</p>
+  <p>Не враховує: внесок покупця до Пенсійного фонду (1%, якщо покупець купує житло не вперше), державне мито та плату нотаріусу - їх уточнюйте в нотаріуса.</p>
  </div>
  <div class="frame">
   <h3>Розрахунок орієнтовний</h3>
@@ -161,7 +176,8 @@
   <h3>Контакти</h3>
   <p><a class="tel" href="tel:+380979213772">+380 97 921 37 72</a></p>
   <p><a href="mailto:zt.expert@gmail.com">zt.expert@gmail.com</a></p>
-  <p>Житомир, вул. Кафедральна, 10 · пн–пт, 9:00–17:00</p>
+  <p><a class="msg" href="viber://chat?number=%2B380979213772">Viber</a> <a class="msg" href="https://t.me/+380979213772">Telegram</a></p>
+  <p>Житомир, вул. Кафедральна, 10 · пн-пт, 9:00-17:00</p>
  </div>
  <div class="small">
   <p>ТОВ «Експертна Думка», код ЄДРПОУ 43730764.</p>
@@ -183,13 +199,13 @@ function rule(){
   if(st.mode==='gift'){
     if(st.who===1) return {p:0,v:0,why:'Члени сім\'ї 1-го і 2-го ступеня споріднення податку не сплачують (п. 174.2.1 ПКУ).'};
     if(st.who===5) return {p:0,v:0,why:'Особи з інвалідністю I групи, діти-сироти та діти з інвалідністю звільнені від податку (п. 174.2.1 ПКУ).'};
-    if(st.who===4) return {p:18,v:5,why:'Якщо одна зі сторін — нерезидент: 18% ПДФО + 5% військового збору, незалежно від споріднення (ст. 174 ПКУ).'};
+    if(st.who===4) return {p:18,v:5,why:'Якщо одна зі сторін - нерезидент: 18% ПДФО + 5% військового збору, незалежно від споріднення (ст. 174 ПКУ).'};
     return {p:5,v:5,why:'Інші особи-резиденти: 5% ПДФО + 5% військового збору (ст. 174 ПКУ). Декларацію подають до 1 травня наступного року.'};
   }
   if(st.n>=3) return {p:18,v:5,why:'Третій і наступні продажі житла за рік: 18% ПДФО + 5% військового збору (ст. 172 ПКУ).'};
   if(st.n===2) return {p:5,v:5,why:'Другий продаж житла за рік: 5% ПДФО + 5% військового збору (ст. 172 ПКУ).'};
-  if(st.own==='more') return {p:0,v:0,why:'Перший продаж за рік житла, яке у власності понад 3 роки, — податку немає (п. 172.1 ПКУ).'};
-  if(st.own==='inh') return {p:0,v:0,why:'Перший продаж за рік успадкованого житла — податку немає, незалежно від строку володіння (п. 172.1 ПКУ).'};
+  if(st.own==='more') return {p:0,v:0,why:'Перший продаж за рік житла, яке у власності понад 3 роки, - податку немає (п. 172.1 ПКУ).'};
+  if(st.own==='inh') return {p:0,v:0,why:'Перший продаж за рік успадкованого житла - податку немає, незалежно від строку володіння (п. 172.1 ПКУ).'};
   return {p:5,v:5,why:'Житло у власності менше 3 років: 5% ПДФО + 5% військового збору (ст. 172 ПКУ).'};
 }
 
@@ -208,9 +224,9 @@ function render(){
   $('r-why').textContent=R.why;
   const t=$('r-total');
   if(!base){
-    t.textContent='—';t.classList.remove('zero');
+    t.textContent='-';t.classList.remove('zero');
     $('r-sub').textContent=(cur!=='UAH'&&!gift&&!r&&num($('price').value))?'Вкажіть курс, щоб перерахувати суму в гривні':(gift?'Введіть оціночну вартість майна':'Введіть суму, щоб побачити розрахунок');
-    ['r-base','r-p','r-v'].forEach(id=>$(id).textContent='—');
+    ['r-base','r-p','r-v'].forEach(id=>$(id).textContent='-');
   } else {
     t.textContent=fmt(P+V);
     t.classList.toggle('zero',P+V===0);
@@ -260,5 +276,7 @@ showFx();
 render();
 }
 </script>
+<a class="callbar" href="tel:+380979213772">Подзвонити: +380 97 921 37 72</a>
+<script src="site.js"></script>
 </body>
 </html>

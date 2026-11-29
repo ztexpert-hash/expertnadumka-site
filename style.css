@@ -80,9 +80,45 @@ ol.steps{padding-left:1.3em;max-width:68ch}ol.steps li{margin-bottom:.6em}
 @media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.hero,.split,.foot .wrap{grid-template-columns:minmax(0,1fr)}.top{position:static}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}}
-@media(prefers-reduced-motion:no-preference){.card{animation:rise .5s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+
 .brand{display:inline-flex;align-items:center;gap:10px}
 .logo{width:40px;height:40px;flex:none}
 .top .wrap{gap:8px 20px}
 .top .nav{flex:0 1 auto;margin-left:auto}
 @media(min-width:761px){.brand span{display:none}}
+
+/* картка звіту: контраст */
+.card{background:var(--soft)}
+.card .num{color:var(--ink)}
+.row span{color:light-dark(#3d414c,#c3c7d2)}
+/* мобільне меню і кнопка дзвінка */
+.burger{display:none;background:none;border:2px solid var(--navy);border-radius:10px;width:46px;height:44px;padding:9px 10px;cursor:pointer;flex:none}
+.burger span{display:block;height:2px;background:var(--navy);margin:5px 0;border-radius:2px}
+.burger:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.callbar{display:none}
+@media(max-width:760px){
+ .top .wrap{flex-wrap:nowrap}
+ .burger{display:block;margin-left:auto}
+ .top .tel{display:none}
+ .top .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:3px solid var(--navy);flex-direction:column;gap:0;padding:6px max(5vw,16px) 12px;margin:0;z-index:20}
+ .top .nav.open{display:flex}
+ .top .nav a{padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
+ .top{position:sticky;top:0}
+ .callbar{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--navyfill);color:#fff;text-align:center;font-weight:700;text-decoration:none;padding:14px 16px;border-radius:12px}
+ body{padding-bottom:84px}
+}
+
+/* месенджери */
+.msg{display:inline-block;border:2px solid var(--navy);color:var(--navy);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600;text-decoration:none;line-height:24px}
+.top .nav{align-items:center}.top .nav a.msg{padding:5px 12px;min-height:0;line-height:20px;font-size:14px}
+.foot .msg{padding:4px 12px;min-height:0;font-size:14px}
+/* форма зворотного дзвінка */
+.callback{margin-top:22px;max-width:620px}
+.cb-title{font-weight:700;margin:0 0 8px}
+.cb-row{display:flex;flex-wrap:wrap;gap:8px}
+.cb-row input{flex:1 1 160px;font:inherit;font-size:16px;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-bottom:2px solid var(--navy);border-radius:8px;background:var(--bg);color:var(--ink)}
+.cb-row input:focus-visible,.cb-row button:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.cb-row .btn{border:0;font:inherit;font-weight:600;cursor:pointer;border-radius:10px}
+.cb-msg{min-height:1.4em;margin:8px 0 0;font-size:15px;color:var(--navy)}
+.sr,.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:760px){.top .nav a.msg{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;font-size:17px;font-weight:400;color:var(--ink)}}
