@@ -37,6 +37,7 @@
 .fxl{color:var(--mute);font-size:14px}
 .fxd{color:var(--mute);font-size:13px;margin-left:auto}
 @media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+.dp-link{margin:12px 0 0;font-weight:600}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Калькулятор податків з нерухомості","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"uk","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"},"provider":{"@type":"ProfessionalService","name":"Експертна Думка","telephone":"+380979213772"}}
@@ -48,6 +49,7 @@
  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span></span><span></span><span></span></button>
  <nav class="nav" id="menu" aria-label="Розділи">
   <a href="kalkulator.html" aria-current="page">Калькулятор</a>
+  <a href="pidgotovka-do-ugody.html">Підготуйтесь до угоди</a>
   <a href="notarius.html">Для нотаріуса</a>
   <a href="zemlia-bank-sud.html">Земля, банк, суд</a>
   <a href="zvit-2026-10.html">Ціни в оголошеннях</a>
@@ -141,6 +143,7 @@
      <p style="margin:10px 0 0;font-size:14px;color:var(--mute)">+380 97 921 37 72 · від 1 000 грн · <a href="notarius.html">як ми працюємо</a></p>
     </div>
    </div>
+   <p class="dp-link" id="dp-link"><a href="pidgotovka-do-ugody.html#deal=sale_home&amp;show=0">Які документи взяти до нотаріуса</a></p>
   </aside>
  </div>
 </div></section>
@@ -236,8 +239,10 @@ function render(){
   const SRC={nbu:'НБУ',buy:'Монобанк, купівля',sell:'Монобанк, продаж'};$('r-fx').textContent=(!gift&&cur!=='UAH'&&r)?('Курс: 1 '+(cur==='USD'?'$':'€')+' = '+r.toLocaleString('uk-UA')+' грн ('+(rateManual?'введено вручну':SRC[st.src])+')'):'';
 }
 
+const DPL={sale:'<a href="pidgotovka-do-ugody.html#deal=sale_home&amp;show=0">Які документи взяти до нотаріуса</a>',comm:'<a href="pidgotovka-do-ugody.html#deal=commercial&amp;show=0">Які документи взяти до нотаріуса</a>',gift:'Які документи взяти до нотаріуса: <a href="pidgotovka-do-ugody.html#deal=inheritance&amp;show=0">спадщина</a> · <a href="pidgotovka-do-ugody.html#deal=gift&amp;show=0">дарування</a>'};
 function setMode(m){
   st.mode=m;
+  $('dp-link').innerHTML=DPL[m];
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
   document.querySelectorAll('[data-for]').forEach(el=>el.hidden=!el.dataset.for.split(' ').includes(m));
   $('ev-label').textContent=m==='gift'?'Оціночна вартість майна (зі звіту оцінювача або довідки ФДМУ)':'Оціночна вартість (зі звіту оцінювача або довідки ФДМУ)';
