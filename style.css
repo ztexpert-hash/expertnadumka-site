@@ -1,9 +1,9 @@
 /*
-VOICE: діловий, спокійний, як звіт оцінювача — факти, цифри, жодної реклами.
-IDEA: сторінка щомісячного звіту «Ціни в оголошеннях» — шапка з лінією, кікер, великі цифри антиквою.
-PICTURE: картка звіту в першому екрані: медіана ціни м² і кількість оголошень.
+VOICE: діловий, спокійний, як звіт оцінювача - факти, цифри, жодної реклами.
+IDEA: робочий стіл клієнта: що потрібно для угоди і оцінки, без зайвого.
+PICTURE: перший екран - заголовок і швидкі дії (документи, податок, передзвонити).
 COLOUR/TYPE: білий, темно-синій #1e2a5a, теракотовий кікер #b54619; PT Serif + IBM Plex Sans.
-LAYOUT: шапка → перший екран (заголовок + картка) → послуги → чому ми → ріелторам → FAQ → контакти.
+LAYOUT: шапка → перший екран (заголовок + дії) → послуги плитками → оцінювач → FAQ → контакти. Ціни в оголошеннях - розділ «Аналітика».
 */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0f1324);--ink:light-dark(#16171c,#eceef4);--navy:light-dark(#1e2a5a,#9fb0e8);
@@ -124,3 +124,39 @@ ol.steps{padding-left:1.3em;max-width:68ch}ol.steps li{margin-bottom:.6em}
 @media(max-width:760px){.top .nav a.msg{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;font-size:17px;font-weight:400;color:var(--ink)}}
 /* шапка: пункт «Підготуйтесь до угоди» (29.11.2026), щоб меню вміщалося в один рядок від 1180 px */
 @media(min-width:761px){.top .nav{gap:4px 10px;font-size:14px}.top .wrap{gap:8px 12px}.top .nav a.msg{padding:5px 10px}}
+/* головна, компактна (29.11.2026): перший екран = дії клієнта, послуги плитками */
+.band{padding:clamp(28px,4vw,52px) 0}
+.hero-band{padding-top:clamp(20px,3vw,40px)}
+.hero{align-items:start}
+.hero h1{font-size:clamp(30px,4vw,44px)}
+.hero .lead{font-size:18px;margin-bottom:.8em}
+.hours{font-size:15px;color:var(--mute);margin:12px 0 0}
+.facts{margin-top:10px}
+.actions{display:grid;gap:12px}
+.act{display:block;border:2px solid var(--navy);border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);background:var(--bg)}
+a.act b{display:block;font-family:"PT Serif",Georgia,serif;font-size:22px;color:var(--navy);line-height:1.2}
+a.act span{color:var(--mute);font-size:16px}
+a.act:hover{background:var(--soft)}
+a.act.main{background:var(--navyfill);border-color:var(--navyfill)}
+a.act.main b,a.act.main span{color:#fff}
+a.act.main b::after,a.act:not(.main) b::after{content:" →"}
+.callback.act{margin:0;max-width:none;background:var(--soft);border-color:var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{display:block;border:2px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.tile:hover{border-color:var(--navy)}
+.tile b{display:block;font-family:"PT Serif",Georgia,serif;font-size:19px;color:var(--navy);line-height:1.2;margin-bottom:4px}
+.tile span{font-size:15px;color:var(--mute);display:block}
+#otsinuvach .creds{margin:0 0 12px;padding-left:20px;font-size:15px;color:var(--mute)}
+#otsinuvach .creds li{margin:4px 0}
+#otsinuvach .note{font-size:15px;margin:0}
+@media(max-width:960px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .cta .btn{flex:1 1 100%;text-align:center}}
+@media(max-width:480px){.tile span{display:none}.tile{padding:12px 14px}.tile b{font-size:17px;margin:0}}
+.cb-row input{flex:1 1 120px}
+.callback.act .cb-msg:empty{display:none}
+@media(max-width:760px){
+ .hero{gap:0}.hero>div:first-child{display:contents}
+ .hero .kicker{order:1}.hero h1{order:2}.hero .lead{order:3}.actions{order:4;margin:2px 0 14px}.hero .cta{order:5}.hours{order:6}.facts{order:7}
+ .hero .cta .btn{display:none}.hero .cta{margin-top:0}
+ a.act b{font-size:20px}.act{padding:14px 16px}
+}
