@@ -4,7 +4,7 @@ const b=document.querySelector('.burger'),m=document.getElementById('menu');
 if(b&&m){b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);m.classList.toggle('open',o)});
 m.addEventListener('click',e=>{if(e.target.closest('a')){b.setAttribute('aria-expanded','false');m.classList.remove('open')}})}
 /* форма «Передзвоніть мені»: заявка йде в Telegram через Google Apps Script */
-const CALLBACK_URL='';
+const CALLBACK_URL='https://script.google.com/macros/s/AKfycbws84SkUbq8AWyJyGP-h0ClH9Lqvs7Exm-j7yxhpPrA_g_etzPAaQl_eGy2FnaXG-8s/exec';
 document.querySelectorAll('form.callback').forEach(f=>{
   const msg=f.querySelector('.cb-msg');
   f.addEventListener('submit',async e=>{
