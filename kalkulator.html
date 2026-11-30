@@ -114,6 +114,20 @@
     </div>
     <p class="hint" id="n-hint" hidden>Будинок разом із ділянкою під ним - один продаж.</p>
    </div>
+   <div class="fld" data-for="comm" hidden>
+    <span class="lbl">Який це продаж нежитлової нерухомості у цьому році?</span>
+    <div class="seg" data-name="nc">
+     <button type="button" data-v="1" aria-pressed="true">Перший</button>
+     <button type="button" data-v="2" aria-pressed="false">Другий і далі</button>
+    </div>
+   </div>
+   <div class="fld" data-for="comm" hidden>
+    <span class="lbl">Об'єкт отримано у спадщину?</span>
+    <div class="seg" data-name="inhc">
+     <button type="button" data-v="no" aria-pressed="true">Ні</button>
+     <button type="button" data-v="yes" aria-pressed="false">Так</button>
+    </div>
+   </div>
    <div class="fld" data-for="gift" hidden>
     <span class="lbl">Хто отримує майно?</span>
     <div class="seg" data-name="who">
@@ -220,20 +234,25 @@
 <script>
 {
 const $=id=>document.getElementById(id);
-const st={mode:'sale',own:'more',ownL:'more',norm:'in',n:1,who:1,src:'nbu'};
+const st={mode:'sale',own:'more',ownL:'more',norm:'in',n:1,nc:1,inhc:'no',who:1,src:'nbu'};
 const FX={nbu:{USD:null,EUR:null},buy:{USD:null,EUR:null},sell:{USD:null,EUR:null}};let rateManual=false;
 const MODES={sale:'Продаж житла',house:'Будинок з ділянкою',land:'Земельна ділянка',comm:'Продаж нежитлової',gift:'Спадщина або дарування'};
 const num=v=>{const x=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isFinite(x)&&x>0?x:0};
 const fmt=n=>Math.round(n).toLocaleString('uk-UA')+' грн';
 
 function rule(){
-  if(st.mode==='comm') return {p:5,v:5,why:'Продаж нежитлової нерухомості: 5% ПДФО + 5% військового збору (ст. 172 ПКУ).'};
+  if(st.mode==='comm'){
+    if(st.nc>=2&&st.inhc!=='yes') return {p:18,v:5,why:'Другий і наступні продажі нежитлової нерухомості за рік: 18% ПДФО + 5% військового збору (абз. 2 п. 172.2 ПКУ). Дохід можна зменшити на документально підтверджені витрати на придбання цього об\'єкта - уточнюйте в нотаріуса.'};
+    if(st.nc>=2) return {p:5,v:5,why:'Успадкована нежитлова нерухомість: 5% ПДФО + 5% військового збору, навіть якщо це не перший такий продаж за рік (п. 172.2 ПКУ).'};
+    return {p:5,v:5,why:'Перший за рік продаж нежитлової нерухомості: 5% ПДФО + 5% військового збору (абз. 1 п. 172.2 ПКУ).'};
+  }
   if(st.mode==='gift'){
     if(st.who===1) return {p:0,v:0,why:'Члени сім\'ї 1-го і 2-го ступеня споріднення податку не сплачують (п. 174.2.1 ПКУ).'};
     if(st.who===5) return {p:0,v:0,why:'Особи з інвалідністю I групи, діти-сироти та діти з інвалідністю звільнені від податку (п. 174.2.1 ПКУ).'};
     if(st.who===4) return {p:18,v:5,why:'Якщо одна зі сторін - нерезидент: 18% ПДФО + 5% військового збору, незалежно від споріднення (ст. 174 ПКУ).'};
     return {p:5,v:5,why:'Інші особи-резиденти: 5% ПДФО + 5% військового збору (ст. 174 ПКУ). Декларацію подають до 1 травня наступного року.'};
   }
+  if(st.n>=3&&st.own==='inh') return {p:5,v:5,why:'Третій і наступні продажі за рік успадкованого житла: 5% ПДФО + 5% військового збору (абз. 4 п. 172.2 ПКУ).'};
   if(st.n>=3) return {p:18,v:5,why:'Третій і наступні продажі житла за рік: 18% ПДФО + 5% військового збору (ст. 172 ПКУ).'};
   if(st.n===2) return {p:5,v:5,why:'Другий продаж житла за рік: 5% ПДФО + 5% військового збору (ст. 172 ПКУ).'};
   if(st.own==='more') return {p:0,v:0,why:'Перший продаж за рік житла, яке у власності понад 3 роки, - податку немає (п. 172.1 ПКУ).'};
@@ -343,7 +362,7 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setM
 document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  const k=g.dataset.name;st[k]=(k==='n'||k==='who')?+b.dataset.v:b.dataset.v;if(k==='src'){rateManual=false;fillRate()}render();
+  const k=g.dataset.name;st[k]=(k==='n'||k==='nc'||k==='who')?+b.dataset.v:b.dataset.v;if(k==='src'){rateManual=false;fillRate()}render();
 }));
 ['price','ev','price-l','ev-l'].forEach(id=>$(id).addEventListener('input',render));
 $('rate').addEventListener('input',()=>{rateManual=true;render()});
