@@ -171,3 +171,20 @@ a.post .when{font-size:13px;color:var(--mute);margin:0 0 6px}
 a.post h3{font-size:24px;color:var(--navy);margin:0 0 8px}
 a.post p{margin:0;max-width:none;font-size:16px}
 a.post .more{display:inline-block;font-weight:600;margin-top:10px;color:var(--navy)}
+
+/* слайди аналітики */
+figure.slide{margin:20px 0 0;max-width:420px}
+figure.slide img{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:12px;background:var(--soft)}
+.block{display:grid;gap:20px;align-items:start}
+@media(min-width:900px){
+ .block.has-slide{grid-template-columns:minmax(0,1fr) 300px}
+ .block.has-slide figure.slide{margin:0;max-width:300px}
+}
+a.post{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px 18px;align-items:start}
+a.post .thumb{width:112px;height:140px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+a.post .body{min-width:0}
+a.post .body p{margin:0}
+@media(max-width:600px){
+ a.post{grid-template-columns:84px minmax(0,1fr);gap:10px 12px;padding:14px}
+ a.post .thumb{width:84px;height:105px}
+}
