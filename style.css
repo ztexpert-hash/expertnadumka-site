@@ -160,3 +160,14 @@ a.act.main b::after,a.act:not(.main) b::after{content:" →"}
  .hero .cta .btn{display:none}.hero .cta{margin-top:0}
  a.act b{font-size:20px}.act{padding:14px 16px}
 }
+
+/* архів аналітики */
+.back{font-size:15px;margin:0 0 1.2em}
+.month{margin:0 0 14px}
+.posts{display:grid;gap:12px;max-width:760px}
+a.post{display:block;border:2px solid var(--line);border-radius:12px;padding:18px 20px;text-decoration:none;color:var(--ink);background:var(--bg)}
+a.post:hover{border-color:var(--navy)}
+a.post .when{font-size:13px;color:var(--mute);margin:0 0 6px}
+a.post h3{font-size:24px;color:var(--navy);margin:0 0 8px}
+a.post p{margin:0;max-width:none;font-size:16px}
+a.post .more{display:inline-block;font-weight:600;margin-top:10px;color:var(--navy)}
