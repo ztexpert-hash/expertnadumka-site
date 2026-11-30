@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Калькулятор податків з продажу та спадщини нерухомості 2026 - Експертна Думка</title>
-<meta name="description" content="Порахуйте ПДФО і військовий збір при продажу квартири, будинку, нежитлової нерухомості, при спадщині та даруванні. Ставки 2026 року за Податковим кодексом України.">
+<meta name="description" content="Порахуйте ПДФО і військовий збір при продажу квартири, будинку з ділянкою, земельної ділянки, нежитлової нерухомості, при спадщині та даруванні. Ставки 2026 року за Податковим кодексом України.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=PT+Serif:wght@700&display=swap">
@@ -62,10 +62,12 @@
 <section class="band"><div class="wrap">
  <p class="kicker">Калькулятор · ставки 2026 року</p>
  <h1>Скільки податку заплатите з нерухомості</h1>
- <p class="lead">Продаж квартири чи будинку, нежитлової нерухомості, спадщина й дарування. Оберіть ситуацію, введіть суму - результат з'явиться одразу.</p>
+ <p class="lead">Продаж квартири, будинку з ділянкою, земельної ділянки, нежитлової нерухомості, спадщина й дарування. Оберіть ситуацію, введіть суму - результат з'явиться одразу.</p>
 
  <div class="tabs" role="group" aria-label="Ситуація">
   <button class="tab" type="button" data-mode="sale" aria-pressed="true">Продаж житла</button>
+  <button class="tab" type="button" data-mode="house" aria-pressed="false">Будинок з ділянкою</button>
+  <button class="tab" type="button" data-mode="land" aria-pressed="false">Земельна ділянка</button>
   <button class="tab" type="button" data-mode="comm" aria-pressed="false">Продаж нежитлової</button>
   <button class="tab" type="button" data-mode="gift" aria-pressed="false">Спадщина або дарування</button>
  </div>
@@ -78,21 +80,39 @@
 
  <div class="calc">
   <form id="f" onsubmit="return false">
-   <div class="fld" data-for="sale">
-    <span class="lbl">Як давно житло у вашій власності?</span>
+   <div class="fld" data-for="sale house land">
+    <span class="lbl" id="own-lbl">Як давно житло у вашій власності?</span>
     <div class="seg" data-name="own">
      <button type="button" data-v="more" aria-pressed="true">Понад 3 роки</button>
      <button type="button" data-v="less" aria-pressed="false">Менше 3 років</button>
      <button type="button" data-v="inh" aria-pressed="false">Успадковане</button>
     </div>
    </div>
-   <div class="fld" data-for="sale">
-    <span class="lbl">Який це продаж житла у цьому році?</span>
+   <div class="fld" data-for="house">
+    <span class="lbl">Як давно ділянка під будинком у вашій власності?</span>
+    <div class="seg" data-name="ownL">
+     <button type="button" data-v="more" aria-pressed="true">Понад 3 роки</button>
+     <button type="button" data-v="less" aria-pressed="false">Менше 3 років</button>
+     <button type="button" data-v="inh" aria-pressed="false">Успадкована</button>
+    </div>
+    <p class="hint">Якщо ділянку оформили раніше або пізніше за будинок, строк для неї рахується окремо.</p>
+   </div>
+   <div class="fld" data-for="land">
+    <span class="lbl">Площа ділянки в межах норми безоплатної передачі?</span>
+    <div class="seg" data-name="norm">
+     <button type="button" data-v="in" aria-pressed="true">Так, у межах норми</button>
+     <button type="button" data-v="over" aria-pressed="false">Більша за норму</button>
+    </div>
+    <p class="hint">Норми (ст. 121 Земельного кодексу): особисте селянське господарство - до 2 га; садівництво - до 0,12 га; житловий будинок - до 0,10 га в місті, 0,15 га в селищі, 0,25 га в селі; дачне будівництво - до 0,10 га; гараж - до 0,01 га.</p>
+   </div>
+   <div class="fld" data-for="sale house land">
+    <span class="lbl" id="n-lbl">Який це продаж житла у цьому році?</span>
     <div class="seg" data-name="n">
      <button type="button" data-v="1" aria-pressed="true">Перший</button>
      <button type="button" data-v="2" aria-pressed="false">Другий</button>
      <button type="button" data-v="3" aria-pressed="false">Третій і далі</button>
     </div>
+    <p class="hint" id="n-hint" hidden>Будинок разом із ділянкою під ним - один продаж.</p>
    </div>
    <div class="fld" data-for="gift" hidden>
     <span class="lbl">Хто отримує майно?</span>
@@ -104,14 +124,23 @@
     </div>
     <p class="hint" id="who-hint">Близькі родичі - 1-й і 2-й ступінь: батьки, діти, чоловік чи дружина, брати й сестри, бабусі й дідусі, онуки.</p>
    </div>
-   <div class="fld" data-for="sale comm">
-    <label for="price">Ціна в договорі</label>
+   <div class="fld" data-for="sale house land comm">
+    <label for="price" id="price-lbl">Ціна в договорі</label>
     <div class="money"><input id="price" inputmode="decimal" autocomplete="off" placeholder="наприклад, 50000"><select id="cur" aria-label="Валюта"><option value="UAH">грн</option><option value="USD">$</option><option value="EUR">€</option></select></div>
    </div>
    <div class="fld">
     <label for="ev" id="ev-label">Оціночна вартість (зі звіту оцінювача або довідки ФДМУ)</label>
     <div class="money"><input id="ev" inputmode="decimal" autocomplete="off" placeholder="якщо невідома - залиште порожнім"><span class="lbl" id="ev-cur" style="align-self:center;margin:0">грн</span></div>
     <p class="hint" id="ev-hint">Податок рахують від більшої з двох сум: ціни в договорі чи оціночної вартості.</p>
+   </div>
+   <div class="fld" data-for="house">
+    <label for="price-l">Ціна ділянки під будинком у договорі</label>
+    <div class="money"><input id="price-l" inputmode="decimal" autocomplete="off" placeholder="у тій самій валюті"><span class="lbl" id="cur-l" style="align-self:center;margin:0">грн</span></div>
+   </div>
+   <div class="fld" data-for="house">
+    <label for="ev-l">Оціночна вартість ділянки (зі звіту оцінювача або довідки ФДМУ)</label>
+    <div class="money"><input id="ev-l" inputmode="decimal" autocomplete="off" placeholder="якщо невідома - залиште порожнім"><span class="lbl" style="align-self:center;margin:0">грн</span></div>
+    <p class="hint">Для будинку і для ділянки беруть більшу з двох сум окремо, потім їх додають.</p>
    </div>
    <div class="fld" id="rate-fld" hidden>
     <label for="rate">Курс для розрахунку, грн за <span id="rate-cur">$</span></label>
@@ -191,9 +220,9 @@
 <script>
 {
 const $=id=>document.getElementById(id);
-const st={mode:'sale',own:'more',n:1,who:1,src:'nbu'};
+const st={mode:'sale',own:'more',ownL:'more',norm:'in',n:1,who:1,src:'nbu'};
 const FX={nbu:{USD:null,EUR:null},buy:{USD:null,EUR:null},sell:{USD:null,EUR:null}};let rateManual=false;
-const MODES={sale:'Продаж житла',comm:'Продаж нежитлової',gift:'Спадщина або дарування'};
+const MODES={sale:'Продаж житла',house:'Будинок з ділянкою',land:'Земельна ділянка',comm:'Продаж нежитлової',gift:'Спадщина або дарування'};
 const num=v=>{const x=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isFinite(x)&&x>0?x:0};
 const fmt=n=>Math.round(n).toLocaleString('uk-UA')+' грн';
 
@@ -212,7 +241,27 @@ function rule(){
   return {p:5,v:5,why:'Житло у власності менше 3 років: 5% ПДФО + 5% військового збору (ст. 172 ПКУ).'};
 }
 
+// Об'єкти з п. 172.1 ПКУ (житло, будинок з ділянкою під ним, ділянка в межах норми ст. 121 ЗКУ).
+// listed=false - об'єкт поза переліком 172.1 (ділянка понад норму): 1-й - 5%, наступні - 18% (абз. 1-2 п. 172.2).
+// Спадщина: 1-й продаж - 0%, 2-й і далі - 5% (абз. 4 п. 172.2).
+function rateFor(own,n,listed,what){
+  if(!listed){
+    if(own==='inh') return {p:5,v:5,why:what+': понад норму безоплатної передачі звільнення не діє; успадкована - 5% ПДФО + 5% військового збору (п. 172.2 ПКУ).'};
+    if(n>=2) return {p:18,v:5,why:what+': понад норму, не перший такий продаж за рік - 18% ПДФО + 5% військового збору (п. 172.2 ПКУ).'};
+    return {p:5,v:5,why:what+': понад норму безоплатної передачі звільнення не діє - 5% ПДФО + 5% військового збору (п. 172.2 ПКУ).'};
+  }
+  if(own==='inh'){
+    if(n===1) return {p:0,v:0,why:what+': перший продаж за рік успадкованого майна - податку немає (п. 172.1 ПКУ).'};
+    return {p:5,v:5,why:what+': успадковане майно, не перший продаж за рік - 5% ПДФО + 5% військового збору (п. 172.2 ПКУ).'};
+  }
+  if(n>=3) return {p:18,v:5,why:what+': третій і наступні продажі за рік - 18% ПДФО + 5% військового збору (п. 172.2 ПКУ).'};
+  if(n===2) return {p:5,v:5,why:what+': другий продаж за рік - 5% ПДФО + 5% військового збору (п. 172.2 ПКУ).'};
+  if(own==='more') return {p:0,v:0,why:what+': перший продаж за рік, у власності понад 3 роки - податку немає (п. 172.1 ПКУ).'};
+  return {p:5,v:5,why:what+': у власності менше 3 років - 5% ПДФО + 5% військового збору (п. 172.2 ПКУ).'};
+}
+
 function render(){
+  if(st.mode==='house'||st.mode==='land') return renderMulti();
   const cur=$('cur').value, gift=st.mode==='gift';
   const r=cur==='UAH'?1:num($('rate').value);
   $('rate-fld').hidden=cur==='UAH'||gift;
@@ -239,12 +288,52 @@ function render(){
   const SRC={nbu:'НБУ',buy:'Монобанк, купівля',sell:'Монобанк, продаж'};$('r-fx').textContent=(!gift&&cur!=='UAH'&&r)?('Курс: 1 '+(cur==='USD'?'$':'€')+' = '+r.toLocaleString('uk-UA')+' грн ('+(rateManual?'введено вручну':SRC[st.src])+')'):'';
 }
 
-const DPL={sale:'<a href="pidgotovka-do-ugody.html#deal=sale_home&amp;show=0">Які документи взяти до нотаріуса</a>',comm:'<a href="pidgotovka-do-ugody.html#deal=commercial&amp;show=0">Які документи взяти до нотаріуса</a>',gift:'Які документи взяти до нотаріуса: <a href="pidgotovka-do-ugody.html#deal=inheritance&amp;show=0">спадщина</a> · <a href="pidgotovka-do-ugody.html#deal=gift&amp;show=0">дарування</a>'};
+function renderMulti(){
+  const cur=$('cur').value, r=cur==='UAH'?1:num($('rate').value);
+  $('rate-fld').hidden=cur==='UAH';
+  $('rate-cur').textContent=cur==='USD'?'$':'€';
+  $('cur-l').textContent=cur==='UAH'?'грн':(cur==='USD'?'$':'€');
+  const parts=[];
+  if(st.mode==='house'){
+    parts.push({base:Math.max(num($('price').value)*(r||0),num($('ev').value)),R:rateFor(st.own,st.n,true,'Будинок')});
+    parts.push({base:Math.max(num($('price-l').value)*(r||0),num($('ev-l').value)),R:rateFor(st.ownL,st.n,true,'Ділянка під будинком')});
+  } else {
+    parts.push({base:Math.max(num($('price').value)*(r||0),num($('ev').value)),R:rateFor(st.own,st.n,st.norm==='in','Ділянка')});
+  }
+  const act=parts.filter(x=>x.base>0);
+  const base=act.reduce((a,x)=>a+x.base,0), P=act.reduce((a,x)=>a+x.base*x.R.p/100,0), V=act.reduce((a,x)=>a+x.base*x.R.v/100,0);
+  const same=act.length<2||(act[0].R.p===act[1].R.p&&act[0].R.v===act[1].R.v);
+  const R0=(act[0]||parts[0]).R;
+  $('r-mode').textContent=MODES[st.mode];
+  $('r-pl').textContent=same?'ПДФО '+R0.p+'%':'ПДФО';
+  $('r-vl').textContent=same?'Військовий збір '+R0.v+'%':'Військовий збір';
+  $('r-why').textContent=(act.length?act:parts).map(x=>x.R.why).join(' ')+(st.mode==='house'?' Будинок і ділянка під ним - один договір, тобто один продаж.':'');
+  const t=$('r-total');
+  if(!base){
+    t.textContent='-';t.classList.remove('zero');
+    const anyPrice=num($('price').value)||(st.mode==='house'&&num($('price-l').value));
+    $('r-sub').textContent=(cur!=='UAH'&&!r&&anyPrice)?'Вкажіть курс, щоб перерахувати суму в гривні':'Введіть суму, щоб побачити розрахунок';
+    ['r-base','r-p','r-v'].forEach(id=>$(id).textContent='-');
+  } else {
+    t.textContent=fmt(P+V);
+    t.classList.toggle('zero',P+V===0);
+    $('r-sub').textContent=P+V===0?'Податку немає':(same?(R0.p+R0.v)+'% від бази оподаткування':'Будинок і ділянка оподатковуються за різними ставками');
+    $('r-base').textContent=fmt(base);$('r-p').textContent=fmt(P);$('r-v').textContent=fmt(V);
+  }
+  const SRC={nbu:'НБУ',buy:'Монобанк, купівля',sell:'Монобанк, продаж'};$('r-fx').textContent=(cur!=='UAH'&&r)?('Курс: 1 '+(cur==='USD'?'$':'€')+' = '+r.toLocaleString('uk-UA')+' грн ('+(rateManual?'введено вручну':SRC[st.src])+')'):'';
+}
+
+const DPL={sale:'<a href="pidgotovka-do-ugody.html#deal=sale_home&amp;show=0">Які документи взяти до нотаріуса</a>',house:'<a href="pidgotovka-do-ugody.html#deal=sale_home&amp;show=0">Які документи взяти до нотаріуса</a>',land:'<a href="pidgotovka-do-ugody.html#deal=sale_land&amp;show=0">Які документи взяти до нотаріуса</a>',comm:'<a href="pidgotovka-do-ugody.html#deal=commercial&amp;show=0">Які документи взяти до нотаріуса</a>',gift:'Які документи взяти до нотаріуса: <a href="pidgotovka-do-ugody.html#deal=inheritance&amp;show=0">спадщина</a> · <a href="pidgotovka-do-ugody.html#deal=gift&amp;show=0">дарування</a>'};
 function setMode(m){
   st.mode=m;
   $('dp-link').innerHTML=DPL[m];
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
   document.querySelectorAll('[data-for]').forEach(el=>el.hidden=!el.dataset.for.split(' ').includes(m));
+  const L={sale:['Як давно житло у вашій власності?','Який це продаж житла у цьому році?','Ціна в договорі'],house:['Як давно будинок у вашій власності?','Який це продаж нерухомості у цьому році?','Ціна будинку в договорі'],land:['Як давно ділянка у вашій власності?','Який це продаж нерухомості у цьому році?','Ціна ділянки в договорі']}[m]||[null,null,'Ціна в договорі'];
+  if(L[0]){$('own-lbl').textContent=L[0];$('n-lbl').textContent=L[1];}
+  $('price-lbl').textContent=L[2];
+  $('n-hint').hidden=m!=='house';
+  if(m==='house'){$('ev-label').textContent='Оціночна вартість будинку (зі звіту оцінювача або довідки ФДМУ)';$('ev-hint').textContent='Податок рахують від більшої з двох сум: ціни в договорі чи оціночної вартості.';render();return;}
   $('ev-label').textContent=m==='gift'?'Оціночна вартість майна (зі звіту оцінювача або довідки ФДМУ)':'Оціночна вартість (зі звіту оцінювача або довідки ФДМУ)';
   $('ev-hint').textContent=m==='gift'?'При спадщині й даруванні податок рахують від оціночної вартості.':'Податок рахують від більшої з двох сум: ціни в договорі чи оціночної вартості.';
   render();
@@ -254,9 +343,9 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setM
 document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  const k=g.dataset.name;st[k]=(k==='own'||k==='src')?b.dataset.v:+b.dataset.v;if(k==='src'){rateManual=false;fillRate()}render();
+  const k=g.dataset.name;st[k]=(k==='n'||k==='who')?+b.dataset.v:b.dataset.v;if(k==='src'){rateManual=false;fillRate()}render();
 }));
-['price','ev'].forEach(id=>$(id).addEventListener('input',render));
+['price','ev','price-l','ev-l'].forEach(id=>$(id).addEventListener('input',render));
 $('rate').addEventListener('input',()=>{rateManual=true;render()});
 function fillRate(){const c=$('cur').value;if(c==='UAH'||rateManual)return;const v=FX[st.src][c];if(v)$('rate').value=v;}
 $('cur').addEventListener('change',()=>{rateManual=false;fillRate();render()});
