@@ -3,51 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Калькулятор окупності оренди квартири в Житомирі - Експертна Думка</title>
+<title>Калькулятор окупності оренди квартири в Житомирі — Експертна Думка</title>
 <meta name="description" content="Порахуйте, за скільки років оренда покриє ціну квартири в Житомирі. Медіани цін в оголошеннях OLX, DIM.RIA і RIELTOR станом на 27.11.2026. Це не оцінка конкретного об'єкта.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=PT+Serif:wght@700&display=swap">
+<link rel="preload" href="fonts/plex-cyr-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/serif-cyr-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<style>
-.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-.tab{font:inherit;font-size:15px;border:2px solid var(--navy);background:var(--bg);color:var(--navy);padding:10px 14px;min-height:44px;border-radius:10px;cursor:pointer}
-.tab[aria-pressed=true]{background:var(--navyfill);color:#fff;border-color:var(--navyfill)}
-.tab:focus-visible,.fld input:focus-visible,.chk:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
-.fld{margin:0 0 18px}
-.fld label,.fld .lbl{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
-.fld .hint{font-size:14px;color:var(--mute);margin:6px 0 0}
-.fld input{font:inherit;font-size:17px;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-bottom:2px solid var(--navy);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
-.res{position:sticky;top:84px}
-.res .card h3{margin:.1em 0 .3em}
-.big{font-family:"PT Serif",Georgia,serif;font-weight:700;font-size:clamp(32px,5vw,52px);line-height:1.05;white-space:nowrap}
-.sub{color:var(--mute);font-size:15px;margin:.3em 0 1em}
-.why{font-size:15px;padding:10px 12px;border-radius:8px;background:var(--bg);margin:12px 0 0}
-.cta2{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
-.cta2 a{font-weight:600;text-decoration:none}
-.cta2 a:hover{text-decoration:underline}
-.opt{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 18px}
-.opt h3{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15px;font-weight:600;margin:0 0 10px}
-.chk{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;font-size:15px;cursor:pointer}
-.chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--navyfill)}
-.opt .subfld{margin:8px 0 12px 30px}
-.opt .subfld[hidden]{display:none!important}
-.rates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.source-line{font-size:15px;color:var(--mute);margin:0 0 1.2em;max-width:68ch}
-.preset-note{font-size:14px;color:var(--mute);margin:-8px 0 18px}
-.splits{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:8px 0 0}
-.splits .k{color:var(--mute);font-size:14px}
-.splits .v{font-weight:600}
-@media(max-width:760px){
- .calc{grid-template-columns:minmax(0,1fr)}
- .res{position:static}
- .big{white-space:normal}
-}
-@media(max-width:420px){.rates,.splits{grid-template-columns:1fr}}
-</style>
 </head>
 <body>
+<a class="skip" href="#content">Перейти до змісту</a>
 <header class="top"><div class="wrap">
  <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1e2a5a"/><text x="32" y="42" text-anchor="middle" font-family="IBM Plex Sans,Arial,sans-serif" font-weight="700" font-size="27" letter-spacing="1" fill="#fff">ЕД</text></svg><span>ТОВ «ЕКСПЕРТНА ДУМКА»</span></a>
  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span></span><span></span><span></span></button>
@@ -63,11 +27,11 @@
  <a class="tel" href="tel:+380979213772">+380 97 921 37 72</a>
 </div></header>
 
-<main>
+<main id="content">
 <section class="band"><div class="wrap">
  <p class="kicker">Калькулятор · окупність оренди</p>
  <h1>За скільки років оренда покриє ціну квартири</h1>
- <p class="lead">Оберіть тип квартири - підставляться типові ціни в оголошеннях Житомира станом на 27 листопада 2026 року. Можна вписати свої суми й урахувати простій, витрати та податки.</p>
+ <p class="lead">Оберіть тип квартири — підставляться типові ціни в оголошеннях Житомира станом на 27 листопада 2026 року. Можна вписати свої суми й урахувати простій, витрати та податки.</p>
  <p class="source-line">Це ціни в оголошеннях, не ціни угод. Джерело: власна база оголошень OLX, DIM.RIA, RIELTOR станом на 27.11.2026, м. Житомир, дублі між сайтами прибрано. Показано медіани, у дужках - кількість оголошень (n). Розрахунок не є оцінкою конкретного об'єкта.</p>
 
  <div class="calc">
@@ -129,7 +93,7 @@
    <div class="card" aria-live="polite">
     <div class="hd"><b>РЕЗУЛЬТАТ</b><span id="r-mode">Без простоїв, витрат і податків</span></div>
     <h3 id="r-title">Окупність</h3>
-    <div class="big" id="r-years">-</div>
+    <div class="big" id="r-years">—</div>
     <p class="sub" id="r-yield"></p>
     <div class="splits" id="r-split" hidden></div>
     <p class="why" id="r-why"></p>
@@ -250,7 +214,7 @@ function calc() {
   const split = $('r-split');
 
   if (!(price > 0) || !(rent > 0) || !(rate > 0)) {
-    outYears.textContent = '-';
+    outYears.textContent = '—';
     outYield.textContent = 'Введіть ціну, оренду і курс, щоб побачити розрахунок.';
     outWhy.textContent = '';
     split.hidden = true;
