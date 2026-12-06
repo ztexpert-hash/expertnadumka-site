@@ -6,7 +6,7 @@ m.addEventListener('click',e=>{if(e.target.closest('a')){b.setAttribute('aria-ex
 /* форма «Передзвоніть мені»: заявка йде в Telegram через Google Apps Script */
 const CALLBACK_URL='https://script.google.com/macros/s/AKfycbws84SkUbq8AWyJyGP-h0ClH9Lqvs7Exm-j7yxhpPrA_g_etzPAaQl_eGy2FnaXG-8s/exec';
 /* Cloudflare Web Analytics (знеособлено, без cookies). Порожній токен = лічильник вимкнено. */
-const CF_TOKEN='';
+const CF_TOKEN='16a54c9a18514e8aa84966524aa03f14';
 if(CF_TOKEN){const c=document.createElement('script');c.defer=true;c.src='https://static.cloudflareinsights.com/beacon.min.js';c.setAttribute('data-cf-beacon',JSON.stringify({token:CF_TOKEN}));document.head.appendChild(c)}
 /* джерело візиту: зовнішній сайт, мітки utm і сторінка входу. Лише в цій вкладці (sessionStorage), cookies немає.
    Іде на сервер тільки разом із заявкою або натисканням на телефон/месенджер. Відповіді майстра (#...) не передаються. */
