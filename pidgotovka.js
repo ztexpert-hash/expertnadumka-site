@@ -6,6 +6,7 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ref=ls=>ls&&ls.length?ls.map(l=>l.act+', '+l.art).join('; '):'';
 const LV={stop:'Перешкода',warn:'Увага',info:'До відома'};
+const smooth=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 let D=null,deal=null,ans={},opener=null;
 const dlg=$('#dlg');
 
@@ -21,7 +22,7 @@ function init(data){
   $('#lease').innerHTML=`<summary>${esc(LN.title)}</summary><p>${esc(LN.intro)}</p><ul>${LN.items.map(([t,x,l])=>`<li><b>${esc(t)}.</b> ${esc(x)}<span class="ref">${esc(ref(l))}</span></li>`).join('')}</ul><p class="note">${esc(LN.foot)}</p>`;
   $('#deals').innerHTML=D.deals.map(d=>`<button class="deal" type="button" data-id="${esc(d.id)}"><b>${esc(d.title)}</b><span>${esc(d.short)}</span></button>`).join('');
   $('#deals').addEventListener('click',e=>{const b=e.target.closest('.deal');if(b)pick(b.dataset.id)});
-  $('#showres').addEventListener('click',()=>{compute();$('#result').scrollIntoView({behavior:'smooth'})});
+  $('#showres').addEventListener('click',()=>{compute();$('#result').scrollIntoView({behavior:smooth})});
   $('#other').addEventListener('click',reset);
   $('#qform').addEventListener('submit',e=>e.preventDefault());
   $('#qform').addEventListener('change',e=>{const i=e.target;if(i.type!=='radio')return;ans[i.name]=i.value;cleanHidden();renderQ();save();if(!$('#result').hidden)compute()});
@@ -37,7 +38,7 @@ function init(data){
 function steps(n){[1,2,3].forEach(i=>$('#s'+i).classList.toggle('on',i===n))}
 function qsFor(id){return Object.entries(D.questions).filter(([k,q])=>q.deals.includes(id))}
 function visible(q){if(!q.show_if)return true;return Object.entries(q.show_if).every(([k,v])=>v.includes(ans[k]))}
-function pick(id){deal=D.deals.find(d=>d.id===id);ans={};$('#step1').hidden=true;$('#step2').hidden=false;$('#result').hidden=true;$('#qtitle').textContent=deal.title;renderQ();steps(2);save();$('#step2').scrollIntoView({behavior:'smooth'})}
+function pick(id){deal=D.deals.find(d=>d.id===id);ans={};$('#step1').hidden=true;$('#step2').hidden=false;$('#result').hidden=true;$('#qtitle').textContent=deal.title;renderQ();steps(2);save();$('#step2').scrollIntoView({behavior:smooth})}
 function renderQ(){
   const f=$('#qform');
   f.innerHTML=qsFor(deal.id).map(([k,q])=>visible(q)?`<div class="q"><fieldset><legend>${esc(q.text)}</legend>${q.help?`<p class="help">${esc(q.help)}</p>`:''}<div class="opts">${q.options.map(([v,l])=>`<label><input type="radio" name="${esc(k)}" value="${esc(v)}" ${ans[k]===v?'checked':''}><span>${esc(l)}</span></label>`).join('')}</div></fieldset></div>`:'').join('');
@@ -79,8 +80,8 @@ $('#dlgx').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>{if(opener&&document.contains(opener))opener.focus();opener=null});
 
-function backQ(){$('#step2').scrollIntoView({behavior:'smooth'});steps(2)}
-function reset(){deal=null;ans={};$('#step1').hidden=false;$('#step2').hidden=true;$('#result').hidden=true;steps(1);history.replaceState(null,'',location.pathname+location.search);$('#step1').scrollIntoView({behavior:'smooth'})}
+function backQ(){$('#step2').scrollIntoView({behavior:smooth});steps(2)}
+function reset(){deal=null;ans={};$('#step1').hidden=false;$('#step2').hidden=true;$('#result').hidden=true;steps(1);history.replaceState(null,'',location.pathname+location.search);$('#step1').scrollIntoView({behavior:smooth})}
 function save(){const p=new URLSearchParams(ans);p.set('deal',deal.id);history.replaceState(null,'','#'+p.toString())}
 function load(){
   if(!location.hash)return;

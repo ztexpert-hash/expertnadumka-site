@@ -3,47 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Калькулятор податків з продажу та спадщини нерухомості 2026 - Експертна Думка</title>
+<title>Калькулятор податків з продажу та спадщини нерухомості 2026 — Експертна Думка</title>
 <meta name="description" content="Порахуйте ПДФО і військовий збір при продажу квартири, будинку з ділянкою, земельної ділянки, нежитлової нерухомості, при спадщині та даруванні. Ставки 2026 року за Податковим кодексом України.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=PT+Serif:wght@700&display=swap">
+<link rel="preload" href="fonts/plex-cyr-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/serif-cyr-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<style>
-.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-.tab,.seg button{font:inherit;font-size:15px;border:2px solid var(--navy);background:var(--bg);color:var(--navy);padding:10px 14px;min-height:44px;border-radius:10px;cursor:pointer}
-.tab[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--navyfill);color:#fff;border-color:var(--navyfill)}
-.tab:focus-visible,.seg button:focus-visible,.fld input:focus-visible,.fld select:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
-.fld{margin:0 0 18px}
-.fld label,.fld .lbl{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
-.fld .hint{font-size:14px;color:var(--mute);margin:6px 0 0}
-.money{display:flex;gap:8px}
-.money input{flex:1}
-.fld input,.fld select{font:inherit;font-size:17px;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-bottom:2px solid var(--navy);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
-.money select{width:auto;flex:none}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.res{position:sticky;top:84px}
-.res .card h3{margin:.1em 0 .3em}
-.big{font-family:"PT Serif",Georgia,serif;font-weight:700;font-size:clamp(36px,5vw,52px);line-height:1.05;white-space:nowrap}
-.big.zero{color:var(--teal)}
-.sub{color:var(--mute);font-size:15px;margin:.3em 0 1em}
-.why{font-size:15px;padding:10px 12px;border-radius:8px;background:var(--soft);margin:12px 0 0}
-.cta2{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
-.rateline{font-size:14px;color:var(--mute);margin-top:6px}
-[hidden]{display:none!important}
-.fx{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 22px}
-.fx b{font-family:"PT Serif",Georgia,serif;font-size:20px;margin-left:8px;white-space:nowrap}
-.fxl{color:var(--mute);font-size:14px}
-.fxd{color:var(--mute);font-size:13px;margin-left:auto}
-@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}}
-.dp-link{margin:12px 0 0;font-weight:600}
-</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Калькулятор податків з нерухомості","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"uk","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"},"provider":{"@type":"ProfessionalService","name":"Експертна Думка","telephone":"+380979213772"}}
 </script>
 </head>
 <body>
+<a class="skip" href="#content">Перейти до змісту</a>
 <header class="top"><div class="wrap">
  <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1e2a5a"/><text x="32" y="42" text-anchor="middle" font-family="IBM Plex Sans,Arial,sans-serif" font-weight="700" font-size="27" letter-spacing="1" fill="#fff">ЕД</text></svg><span>ТОВ «ЕКСПЕРТНА ДУМКА»</span></a>
  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span></span><span></span><span></span></button>
@@ -59,11 +30,11 @@
  <a class="tel" href="tel:+380979213772">+380 97 921 37 72</a>
 </div></header>
 
-<main>
+<main id="content">
 <section class="band"><div class="wrap">
  <p class="kicker">Калькулятор · ставки 2026 року</p>
  <h1>Скільки податку заплатите з нерухомості</h1>
- <p class="lead">Продаж квартири, будинку з ділянкою, земельної ділянки, нежитлової нерухомості, спадщина й дарування. Оберіть ситуацію, введіть суму - результат з'явиться одразу.</p>
+ <p class="lead">Продаж квартири, будинку з ділянкою, земельної ділянки, нежитлової нерухомості, спадщина й дарування. Оберіть ситуацію, введіть суму — результат з'явиться одразу.</p>
 
  <div class="tabs" role="group" aria-label="Ситуація">
   <button class="tab" type="button" data-mode="sale" aria-pressed="true">Продаж житла</button>
@@ -89,7 +60,7 @@
      <button type="button" data-v="inh" aria-pressed="false">Успадковане</button>
     </div>
    </div>
-   <div class="fld" data-for="house">
+   <div class="fld" data-for="house" hidden>
     <span class="lbl">Як давно ділянка під будинком у вашій власності?</span>
     <div class="seg" data-name="ownL">
      <button type="button" data-v="more" aria-pressed="true">Понад 3 роки</button>
@@ -98,7 +69,7 @@
     </div>
     <p class="hint">Якщо ділянку оформили раніше або пізніше за будинок, строк для неї рахується окремо.</p>
    </div>
-   <div class="fld" data-for="land">
+   <div class="fld" data-for="land" hidden>
     <span class="lbl">Площа ділянки в межах норми безоплатної передачі?</span>
     <div class="seg" data-name="norm">
      <button type="button" data-v="in" aria-pressed="true">Так, у межах норми</button>
@@ -148,11 +119,11 @@
     <div class="money"><input id="ev" inputmode="decimal" autocomplete="off" placeholder="якщо невідома - залиште порожнім"><span class="lbl" id="ev-cur" style="align-self:center;margin:0">грн</span></div>
     <p class="hint" id="ev-hint">Податок рахують від більшої з двох сум: ціни в договорі чи оціночної вартості.</p>
    </div>
-   <div class="fld" data-for="house">
+   <div class="fld" data-for="house" hidden>
     <label for="price-l">Ціна ділянки під будинком у договорі</label>
     <div class="money"><input id="price-l" inputmode="decimal" autocomplete="off" placeholder="у тій самій валюті"><span class="lbl" id="cur-l" style="align-self:center;margin:0">грн</span></div>
    </div>
-   <div class="fld" data-for="house">
+   <div class="fld" data-for="house" hidden>
     <label for="ev-l">Оціночна вартість ділянки (зі звіту оцінювача або довідки ФДМУ)</label>
     <div class="money"><input id="ev-l" inputmode="decimal" autocomplete="off" placeholder="якщо невідома - залиште порожнім"><span class="lbl" style="align-self:center;margin:0">грн</span></div>
     <p class="hint">Для будинку і для ділянки беруть більшу з двох сум окремо, потім їх додають.</p>
@@ -174,11 +145,11 @@
    <div class="card">
     <div class="hd"><b>РЕЗУЛЬТАТ</b><span id="r-mode">Продаж житла</span></div>
     <h3>Податки разом</h3>
-    <div class="big" id="r-total">-</div>
+    <div class="big" id="r-total">—</div>
     <p class="sub" id="r-sub">Введіть суму, щоб побачити розрахунок</p>
-    <div class="row"><span>База оподаткування</span><b class="num" id="r-base" style="font-size:24px">-</b></div>
-    <div class="row"><span id="r-pl">ПДФО</span><b class="num" id="r-p" style="font-size:24px">-</b></div>
-    <div class="row"><span id="r-vl">Військовий збір</span><b class="num" id="r-v" style="font-size:24px">-</b></div>
+    <div class="row"><span>База оподаткування</span><b class="num" id="r-base">—</b></div>
+    <div class="row"><span id="r-pl">ПДФО</span><b class="num" id="r-p">—</b></div>
+    <div class="row"><span id="r-vl">Військовий збір</span><b class="num" id="r-v">—</b></div>
     <p class="why" id="r-why"></p>
     <p class="rateline" id="r-fx"></p>
     <div class="cta2">
@@ -297,9 +268,9 @@ function render(){
   $('r-why').textContent=R.why;
   const t=$('r-total');
   if(!base){
-    t.textContent='-';t.classList.remove('zero');
+    t.textContent='—';t.classList.remove('zero');
     $('r-sub').textContent=(cur!=='UAH'&&!gift&&!r&&num($('price').value))?'Вкажіть курс, щоб перерахувати суму в гривні':(gift?'Введіть оціночну вартість майна':'Введіть суму, щоб побачити розрахунок');
-    ['r-base','r-p','r-v'].forEach(id=>$(id).textContent='-');
+    ['r-base','r-p','r-v'].forEach(id=>$(id).textContent='—');
   } else {
     t.textContent=fmt(P+V);
     t.classList.toggle('zero',P+V===0);
@@ -331,10 +302,10 @@ function renderMulti(){
   $('r-why').textContent=(act.length?act:parts).map(x=>x.R.why).join(' ')+(st.mode==='house'?' Будинок і ділянка під ним - один договір, тобто один продаж.':'');
   const t=$('r-total');
   if(!base){
-    t.textContent='-';t.classList.remove('zero');
+    t.textContent='—';t.classList.remove('zero');
     const anyPrice=num($('price').value)||(st.mode==='house'&&num($('price-l').value));
     $('r-sub').textContent=(cur!=='UAH'&&!r&&anyPrice)?'Вкажіть курс, щоб перерахувати суму в гривні':'Введіть суму, щоб побачити розрахунок';
-    ['r-base','r-p','r-v'].forEach(id=>$(id).textContent='-');
+    ['r-base','r-p','r-v'].forEach(id=>$(id).textContent='—');
   } else {
     t.textContent=fmt(P+V);
     t.classList.toggle('zero',P+V===0);
@@ -388,7 +359,7 @@ fetch('https://api.monobank.ua/bank/currency')
      if(k&&x.rateBuy&&x.rateSell){FX.buy[k]=+x.rateBuy.toFixed(2);FX.sell[k]=+x.rateSell.toFixed(2);}}
  }).catch(()=>{}).finally(()=>{showFx();fillRate();render()});
 showFx();
-render();
+setMode(st.mode);
 }
 </script>
 <a class="callbar" href="tel:+380979213772">Подзвонити: +380 97 921 37 72</a>

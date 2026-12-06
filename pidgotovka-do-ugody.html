@@ -6,24 +6,24 @@
 <title>Підготуйтесь до угоди: документи для нотаріуса та оцінювача в Житомирі | Експертна Думка</title>
 <meta name="description" content="Оберіть угоду і дайте відповідь на кілька запитань: перелік документів для нотаріуса, підводні камені, що потрібно оцінювачу. Продаж, дарування, спадщина, єОселя, комерційна нерухомість, гараж, авто.">
 <link rel="canonical" href="https://expertnadumka.com.ua/pidgotovka-do-ugody.html">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=PT+Serif:wght@700&display=swap">
+<link rel="preload" href="fonts/plex-cyr-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/serif-cyr-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <style>
 /* Розділ «Підготуйтесь до угоди». Рамки: 12 px картки, вікна, застереження, переліки, CTA; 8 px кнопки, кроки, варіанти, меню. */
-.dp{--r-card:12px;--r-ctl:8px;
+.dp{--r-card:18px;--r-ctl:999px;
 --warn:light-dark(#d49a00,#e0b040);--warnbg:light-dark(#fff6e0,#2b2412);--stop:light-dark(#a3261b,#f08a80);--stopbg:light-dark(#fdecea,#2e1716);--infobg:light-dark(#eef3f2,#132622);--pick:light-dark(#e9ecf6,#222c55)}
 .top .burger{border-radius:var(--r-ctl,8px)}
-.dp .btn{border:0;font:600 16px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;border-radius:var(--r-ctl)}
-.dp .btn.ghost{background:none;color:var(--navy);border:2px solid var(--navy)}
+.dp .btn{border:0;font:600 16px/1.2 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;border-radius:999px}
+.dp .btn.ghost{background:var(--bg);color:var(--navy);border:1px solid var(--navy);box-shadow:none}
 .dp .lead{max-width:62ch}
 #result,#step2,#step1,.dp-deal h2{scroll-margin-top:84px}
 .steps-nav{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 18px;font-size:14px;color:var(--mute)}
-.steps-nav li{padding:4px 12px;border:1px solid var(--line);border-radius:var(--r-ctl)}
-.steps-nav li.on{border-color:var(--navy);color:var(--navy);font-weight:600}
-.deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
-.deal{border:2px solid var(--navy);background:var(--bg);padding:16px 18px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:var(--r-card)}
+.steps-nav li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.steps-nav li.on{border-color:transparent;background:var(--navyfill);color:#fff;font-weight:600}
+.deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:12px}
+.deal{border:1px solid var(--line);background:var(--card);padding:16px 18px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:18px;box-shadow:var(--shadow)}
 .deal:hover,.deal:focus-visible{background:var(--soft);outline:3px solid var(--rust);outline-offset:2px}
 .deal b{display:block;font-family:"PT Serif",Georgia,serif;font-size:19px;color:var(--navy);margin-bottom:4px;line-height:1.25}
 .deal span{color:var(--mute);font-size:15px}
@@ -32,7 +32,7 @@
 .q legend{font-weight:600;font-size:18px;padding:0;margin-bottom:6px}
 .q .help{color:var(--mute);font-size:15px;margin:0 0 8px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts label{position:relative;border:2px solid var(--line);border-radius:var(--r-ctl);padding:9px 14px;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:16px;background:var(--bg)}
+.opts label{position:relative;border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:16px;background:var(--bg)}
 .opts input{position:absolute;opacity:0;pointer-events:none}
 .opts input:checked+span{font-weight:600}
 .opts label:has(input:checked){border-color:var(--navy);background:var(--pick)}
@@ -44,7 +44,7 @@
 details.note{border:1px solid var(--line);border-radius:var(--r-card);padding:4px 14px;margin:14px 0}
 .places{list-style:none;padding:0;margin:8px 0}.places li{border:1px solid var(--line);border-radius:var(--r-ctl);padding:8px 12px;margin:8px 0}
 .offer{border:2px solid var(--teal);border-radius:var(--r-card);background:var(--infobg);padding:10px 14px}
-.res h3{border-bottom:2px solid var(--navy);padding-bottom:6px;margin-top:26px}
+.res h3{border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:22px}
 .doclist{list-style:none;padding:4px 16px;margin:0;border:1px solid var(--line);border-radius:var(--r-card);background:var(--bg)}
 .doclist li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
 .doclist li:last-child{border-bottom:0}
@@ -56,15 +56,17 @@ details.note{border:1px solid var(--line);border-radius:var(--r-card);padding:4p
 .w.warn{border-left-color:var(--warn);background:var(--warnbg)}.w.stop{border-left-color:var(--stop);background:var(--stopbg)}
 .w b{display:block}.w .lvl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .ask{color:var(--rust);font-weight:600;font-size:14px}
-.dp-cta{border:3px solid var(--navy);border-radius:var(--r-card);padding:18px;margin:26px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.dp-cta{border:1px solid var(--line);border-radius:18px;padding:18px;margin:22px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--soft);box-shadow:var(--shadow)}
 .note{color:var(--mute);font-size:14px}
-dialog.dlg{border:3px solid var(--navy);border-radius:12px;padding:0;max-width:560px;width:calc(100% - 24px);max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink)}
-dialog.dlg::backdrop{background:rgba(15,19,36,.55)}
+dialog.dlg{border:1px solid var(--line);border-radius:20px;padding:0;max-width:560px;width:calc(100% - 24px);max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 24px 80px rgba(15,19,36,.28)}
+dialog.dlg::backdrop{background:rgba(15,19,36,.45);backdrop-filter:blur(6px)}
 .dlg .in{padding:20px 22px}.dlg h3{margin-top:0;padding-right:44px}.dlg dt{font-weight:600;margin-top:10px}.dlg dd{margin:2px 0 0}
 .dlg .x{float:right;background:none;border:2px solid transparent;border-radius:8px;font-size:28px;line-height:1;cursor:pointer;color:var(--navy);min-width:44px;min-height:44px;margin:-8px -10px 0 0}
 .dlg .x:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
 .printhead{display:none}
-.dp-deal{border-top:2px solid var(--navy);padding:18px 0 6px}
+.dp-static>.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.dp-static>.wrap>.kicker,.dp-static>.wrap>.faq,.dp-static>.wrap>.dp-foot{grid-column:1/-1}
+.dp-deal{border:1px solid var(--line);border-radius:18px;padding:16px 16px 8px;background:var(--card);box-shadow:var(--shadow);margin:0}
 .dp-deal h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:.3em}
 .dp-deal h3{font-size:18px;margin-top:14px}
 .dp-deal ul{padding-left:20px;margin:6px 0 12px}.dp-deal li{margin:4px 0}
@@ -72,7 +74,12 @@ dialog.dlg::backdrop{background:rgba(15,19,36,.55)}
 .dp-deal summary{cursor:pointer;font-weight:600;color:var(--navy);min-height:44px;display:flex;align-items:center}
 .dp-foot{color:var(--mute);font-size:14px;margin-top:12px}
 .callbar.dp-call{font-size:16px}
-@media(max-width:760px){.dp .btn{width:100%;text-align:center}.bar .btn{flex:1 1 100%}}
+@media(max-width:860px){.dp-static>.wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.dp-cta .btn{width:100%;text-align:center}}
+@media(prefers-reduced-motion:no-preference){
+ dialog.dlg{animation:ed-pop .28s var(--ease)}
+}
+@keyframes ed-pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media print{
  .top,.callbar,.bar,.dp-cta,.foot,#step1,#step2,.dp-hero,.steps-nav,.dp-static,.faq,noscript{display:none!important}
  body{font-size:12pt;padding:0!important;background:#fff;color:#000}
@@ -91,6 +98,7 @@ dialog.dlg::backdrop{background:rgba(15,19,36,.55)}
 <!-- FAQ:END -->
 </head>
 <body class="dp">
+<a class="skip" href="#content">Перейти до змісту</a>
 <header class="top"><div class="wrap">
  <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1e2a5a"/><text x="32" y="42" text-anchor="middle" font-family="IBM Plex Sans,Arial,sans-serif" font-weight="700" font-size="27" letter-spacing="1" fill="#fff">ЕД</text></svg><span>ТОВ «ЕКСПЕРТНА ДУМКА»</span></a>
  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span></span><span></span><span></span></button>
@@ -106,7 +114,7 @@ dialog.dlg::backdrop{background:rgba(15,19,36,.55)}
  <a class="tel" href="tel:+380979213772">+380 97 921 37 72</a>
 </div></header>
 
-<main>
+<main id="content">
 <section class="band dp-hero"><div class="wrap">
  <p class="kicker">Нотаріус · оцінювач · банк</p>
  <h1>Підготуйтесь до угоди</h1>
