@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор окупності оренди квартири в Житомирі - Експертна Думка</title>
+<meta name="description" content="Порахуйте, за скільки років оренда покриє ціну квартири в Житомирі. Медіани цін в оголошеннях OLX, DIM.RIA і RIELTOR станом на 27.11.2026. Це не оцінка конкретного об'єкта.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=PT+Serif:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.tab{font:inherit;font-size:15px;border:2px solid var(--navy);background:var(--bg);color:var(--navy);padding:10px 14px;min-height:44px;border-radius:10px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navyfill);color:#fff;border-color:var(--navyfill)}
+.tab:focus-visible,.fld input:focus-visible,.chk:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.fld{margin:0 0 18px}
+.fld label,.fld .lbl{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.fld .hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.fld input{font:inherit;font-size:17px;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-bottom:2px solid var(--navy);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.res{position:sticky;top:84px}
+.res .card h3{margin:.1em 0 .3em}
+.big{font-family:"PT Serif",Georgia,serif;font-weight:700;font-size:clamp(32px,5vw,52px);line-height:1.05;white-space:nowrap}
+.sub{color:var(--mute);font-size:15px;margin:.3em 0 1em}
+.why{font-size:15px;padding:10px 12px;border-radius:8px;background:var(--bg);margin:12px 0 0}
+.cta2{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
+.cta2 a{font-weight:600;text-decoration:none}
+.cta2 a:hover{text-decoration:underline}
+.opt{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 18px}
+.opt h3{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15px;font-weight:600;margin:0 0 10px}
+.chk{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--navyfill)}
+.opt .subfld{margin:8px 0 12px 30px}
+.opt .subfld[hidden]{display:none!important}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.source-line{font-size:15px;color:var(--mute);margin:0 0 1.2em;max-width:68ch}
+.preset-note{font-size:14px;color:var(--mute);margin:-8px 0 18px}
+.splits{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:8px 0 0}
+.splits .k{color:var(--mute);font-size:14px}
+.splits .v{font-weight:600}
+@media(max-width:760px){
+ .calc{grid-template-columns:minmax(0,1fr)}
+ .res{position:static}
+ .big{white-space:normal}
+}
+@media(max-width:420px){.rates,.splits{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1e2a5a"/><text x="32" y="42" text-anchor="middle" font-family="IBM Plex Sans,Arial,sans-serif" font-weight="700" font-size="27" letter-spacing="1" fill="#fff">ЕД</text></svg><span>ТОВ «ЕКСПЕРТНА ДУМКА»</span></a>
+ <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span></span><span></span><span></span></button>
+ <nav class="nav" id="menu" aria-label="Розділи">
+  <a href="kalkulator.html">Калькулятор</a>
+  <a href="kalkulator-okupnosti.html" aria-current="page">Калькулятор окупності оренди</a>
+  <a href="pidgotovka-do-ugody.html">Підготуйтесь до угоди</a>
+  <a href="notarius.html">Для нотаріуса</a>
+  <a href="zemlia-bank-sud.html">Земля, банк, суд</a>
+  <a href="analityka.html">Аналітика</a>
+  <a class="msg" href="viber://chat?number=%2B380979213772">Viber</a> <a class="msg" href="https://t.me/+380979213772">Telegram</a>
+ </nav>
+ <a class="tel" href="tel:+380979213772">+380 97 921 37 72</a>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+ <p class="kicker">Калькулятор · окупність оренди</p>
+ <h1>За скільки років оренда покриє ціну квартири</h1>
+ <p class="lead">Оберіть тип квартири - підставляться типові ціни в оголошеннях Житомира станом на 27 листопада 2026 року. Можна вписати свої суми й урахувати простій, витрати та податки.</p>
+ <p class="source-line">Це ціни в оголошеннях, не ціни угод. Джерело: власна база оголошень OLX, DIM.RIA, RIELTOR станом на 27.11.2026, м. Житомир, дублі між сайтами прибрано. Показано медіани, у дужках - кількість оголошень (n). Розрахунок не є оцінкою конкретного об'єкта.</p>
+
+ <div class="calc">
+  <div>
+   <div class="tabs" role="group" aria-label="Тип квартири">
+    <button class="tab" type="button" data-preset="1" aria-pressed="true">1-кімнатна</button>
+    <button class="tab" type="button" data-preset="2" aria-pressed="false">2-кімнатна</button>
+    <button class="tab" type="button" data-preset="3" aria-pressed="false">3-кімнатна</button>
+    <button class="tab" type="button" data-preset="custom" aria-pressed="false">Своє значення</button>
+   </div>
+   <p class="preset-note" id="preset-note"></p>
+
+   <div class="fld">
+    <label for="price">Ціна продажу в оголошенні, USD</label>
+    <input id="price" inputmode="decimal" autocomplete="off" value="54 000">
+   </div>
+   <div class="fld">
+    <label for="rent">Місячна оренда в оголошенні, грн</label>
+    <input id="rent" inputmode="decimal" autocomplete="off" value="13 500">
+   </div>
+   <div class="fld">
+    <label for="rate">Курс НБУ, грн за 1 USD</label>
+    <input id="rate" inputmode="decimal" autocomplete="off" value="45,1064">
+    <p class="hint">За замовчуванням - курс НБУ, яким пораховано огляд на 27.11.2026. Можна змінити.</p>
+   </div>
+
+   <div class="opt">
+    <h3>Що врахувати, за бажанням</h3>
+    <label class="chk"><input type="checkbox" id="use-idle"> Простій за рік</label>
+    <div class="subfld" id="idle-box" hidden>
+     <label for="idle" class="lbl">Місяців без орендаря</label>
+     <input id="idle" inputmode="decimal" autocomplete="off" value="1">
+     <p class="hint">Від 0 до 12. За ці місяці орендної плати в розрахунку немає.</p>
+    </div>
+    <label class="chk"><input type="checkbox" id="use-exp"> Щорічні витрати</label>
+    <div class="subfld" id="exp-box" hidden>
+     <label for="exp" class="lbl">Витрати на рік, грн</label>
+     <input id="exp" inputmode="decimal" autocomplete="off" value="">
+     <p class="hint">Ремонт, обслуговування, комісія, страхування - те, що хочете відняти від річної оренди. Для орієнтиру, не обов'язковий перелік.</p>
+    </div>
+    <label class="chk"><input type="checkbox" id="use-tax"> Податки з орендного доходу фізичної особи</label>
+    <div class="subfld" id="tax-box" hidden>
+     <div class="rates">
+      <div>
+       <label for="pdfo" class="lbl">ПДФО, %</label>
+       <input id="pdfo" inputmode="decimal" autocomplete="off" value="5">
+      </div>
+      <div>
+       <label for="military" class="lbl">Військовий збір, %</label>
+       <input id="military" inputmode="decimal" autocomplete="off" value="5">
+      </div>
+     </div>
+     <p class="hint">За замовчуванням: 5% ПДФО (п. 167.2 і пп. 170.1.5, 170.1.4 ст. 170 Податкового кодексу, для оренди житлової нерухомості з 23.10.2026) і 5% військового збору (п. 16-1 підрозд. 10 розд. XX ПКУ). Разом 10% від отриманої орендної плати. Ставки можна змінити. Для ФОП правила інші. Це не податкова консультація. Текст кодексу: <a href="https://zakon.rada.gov.ua/laws/show/2755-17">zakon.rada.gov.ua</a>.</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="res">
+   <div class="card" aria-live="polite">
+    <div class="hd"><b>РЕЗУЛЬТАТ</b><span id="r-mode">Без простоїв, витрат і податків</span></div>
+    <h3 id="r-title">Окупність</h3>
+    <div class="big" id="r-years">-</div>
+    <p class="sub" id="r-yield"></p>
+    <div class="splits" id="r-split" hidden></div>
+    <p class="why" id="r-why"></p>
+    <p class="cta2">Потрібна оцінка конкретної квартири - ТОВ «Експертна Думка», <a href="tel:+380979213772">+380 97 921 37 72</a></p>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band soft"><div class="wrap split">
+ <div>
+  <h2>Як рахуємо</h2>
+  <p>Ціну квартири в доларах переводимо в гривні за вказаним курсом НБУ. Річна оренда - це місячна плата, помножена на 12. Окупність без відрахувань - ціна, поділена на річну оренду. Річна дохідність - річна оренда, поділена на ціну.</p>
+  <p>Якщо увімкнено простій, витрати або податки, з річної оренди віднімаємо плату за місяці простою, річні витрати і податок. Податок рахуємо від орендної плати за місяці, коли є орендар: для фізичної особи витрати на утримання квартири базу податку не зменшують.</p>
+  <p>Ремонт перед здачею, інфляцію і зміну цін у майбутньому калькулятор не враховує.</p>
+ </div>
+ <div class="frame">
+  <h3>Розрахунок орієнтовний</h3>
+  <p>Це не оцінка майна і не висновок про ринкову вартість конкретної квартири. Цифри в полях за замовчуванням - медіани цін в оголошеннях, не ціни угод. Остаточна окупність залежить від торгу, стану житла, простоїв і податків саме у вашому випадку. Калькулятор не зберігає й нікуди не передає введені суми.</p>
+  <p>Податки з продажу квартири можна порахувати в <a href="kalkulator.html">калькуляторі податків</a>.</p>
+ </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+ <div>
+  <h3>Контакти</h3>
+  <p><a class="tel" href="tel:+380979213772">+380 97 921 37 72</a></p>
+  <p><a href="mailto:zt.expert@gmail.com">zt.expert@gmail.com</a></p>
+  <p><a class="msg" href="viber://chat?number=%2B380979213772">Viber</a> <a class="msg" href="https://t.me/+380979213772">Telegram</a></p>
+  <p>Житомир, вул. Кафедральна, 10 · пн-пт, 9:00-17:00</p>
+ </div>
+ <div class="small">
+  <p>ТОВ «Експертна Думка», код ЄДРПОУ 43730764.</p>
+  <p>Суб'єкт оціночної діяльності, сертифікат ФДМУ № 658/2023 від 04.12.2023.</p>
+  <p>Ціни в оголошеннях - це ціни пропозиції, а не ціни угод.</p>
+ </div>
+</div></footer>
+<a class="callbar" href="tel:+380979213772">Подзвонити: +380 97 921 37 72</a>
+
+<script>
+{
+const PRESETS = {
+  '1': {price: 54000, rent: 13500, nSale: 470, nRent: 160, label: '1-кімнатної'},
+  '2': {price: 69000, rent: 15000, nSale: 467, nRent: 192, label: '2-кімнатної'},
+  '3': {price: 83701, rent: 16500, nSale: 120, nRent: 79, label: '3-кімнатної'}
+};
+const RATE_DEFAULT = 45.1064;
+
+const $ = id => document.getElementById(id);
+const num = v => {
+  const x = parseFloat(String(v).replace(/\s/g, '').replace(',', '.'));
+  return Number.isFinite(x) ? x : NaN;
+};
+const fmtInt = n => Math.round(n).toLocaleString('uk-UA').replace(/[\u00a0\u202f\u2009]/g, ' ');
+const fmtDec = (n, d) => n.toLocaleString('uk-UA', {minimumFractionDigits: d, maximumFractionDigits: d}).replace(/[\u00a0\u202f\u2009]/g, ' ');
+const fmtMoneyUah = n => fmtInt(n) + ' грн';
+const fmtUsd = n => fmtInt(n) + ' USD';
+
+let preset = '1';
+
+function setPressed(group, value) {
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.setAttribute('aria-pressed', btn.dataset.preset === value ? 'true' : 'false');
+  });
+}
+
+function formatField(el, kind) {
+  const v = num(el.value);
+  if (!Number.isFinite(v)) return;
+  if (kind === 'rate') el.value = fmtDec(v, 4);
+  else if (kind === 'pct') el.value = String(v).replace('.', ',');
+  else el.value = fmtInt(v);
+}
+
+function applyPreset(key) {
+  preset = key;
+  setPressed(document, key);
+  const note = $('preset-note');
+  if (key === 'custom') {
+    note.textContent = 'Впишіть свої ціну продажу, оренду і курс. Підпис «ціни в оголошеннях» стосується лише полів, які ви залишили з наших медіан.';
+    return;
+  }
+  const p = PRESETS[key];
+  $('price').value = fmtInt(p.price);
+  $('rent').value = fmtInt(p.rent);
+  if (!String($('rate').value).trim()) $('rate').value = fmtDec(RATE_DEFAULT, 4);
+  note.textContent = 'Медіана ' + p.label + ': продаж ' + fmtUsd(p.price) + ' (n = ' + fmtInt(p.nSale) + '), оренда ' + fmtMoneyUah(p.rent) + ' на місяць (n = ' + fmtInt(p.nRent) + ').';
+}
+
+function yearsWord(y) {
+  const n = Math.round(y);
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return 'рік';
+  if (m10 >= 2 && m10 <= 4 && !(m100 >= 12 && m100 <= 14)) return 'роки';
+  return 'років';
+}
+
+function calc() {
+  const price = num($('price').value);
+  const rent = num($('rent').value);
+  const rate = num($('rate').value);
+  const useIdle = $('use-idle').checked;
+  const useExp = $('use-exp').checked;
+  const useTax = $('use-tax').checked;
+  let idle = useIdle ? num($('idle').value) : 0;
+  let exp = useExp ? num($('exp').value) : 0;
+  if (!Number.isFinite(idle) || idle < 0) idle = 0;
+  if (idle > 12) idle = 12;
+  if (!Number.isFinite(exp) || exp < 0) exp = 0;
+  const pdfo = useTax ? num($('pdfo').value) : 0;
+  const mil = useTax ? num($('military').value) : 0;
+
+  const outYears = $('r-years');
+  const outYield = $('r-yield');
+  const outWhy = $('r-why');
+  const outMode = $('r-mode');
+  const split = $('r-split');
+
+  if (!(price > 0) || !(rent > 0) || !(rate > 0)) {
+    outYears.textContent = '-';
+    outYield.textContent = 'Введіть ціну, оренду і курс, щоб побачити розрахунок.';
+    outWhy.textContent = '';
+    split.hidden = true;
+    return;
+  }
+
+  const priceUah = price * rate;
+  const grossYear = rent * 12;
+  const grossYears = priceUah / grossYear;
+  const grossYield = grossYear / priceUah * 100;
+  const occMonths = 12 - idle;
+  const received = rent * occMonths;
+  const taxRate = ((Number.isFinite(pdfo) ? pdfo : 0) + (Number.isFinite(mil) ? mil : 0)) / 100;
+  const tax = useTax ? received * taxRate : 0;
+  const netYear = received - exp - tax;
+  const hasDeduct = useIdle || useExp || useTax;
+
+  outMode.textContent = hasDeduct ? 'З урахуванням відрахувань і без них' : 'Без простоїв, витрат і податків';
+
+  const roomBit = preset === 'custom' ? 'цієї квартири' : PRESETS[preset].label + ' квартири';
+
+  if (!hasDeduct) {
+    outYears.textContent = fmtDec(grossYears, 1) + ' ' + yearsWord(grossYears);
+    outYield.textContent = 'Річна дохідність - ' + fmtDec(grossYield, 1) + '%';
+    split.hidden = true;
+    const where = preset === 'custom' ? 'Введена ціна ' : ('Медіана ' + roomBit + ' в оголошеннях - ');
+    outWhy.textContent = where + fmtUsd(price) + '. За курсом ' + fmtDec(rate, 4) + ' грн за долар це ' + fmtMoneyUah(priceUah) +
+      '. Оренда ' + fmtMoneyUah(rent) + ' на місяць дає ' + fmtMoneyUah(grossYear) +
+      ' на рік. Без податків, простоїв і витрат оренда покриє ціну за ' + fmtDec(grossYears, 1) +
+      ' ' + yearsWord(grossYears) + '. Це ціни в оголошеннях, не ціни угод.';
+    return;
+  }
+
+  if (occMonths <= 0 || netYear <= 0) {
+    outYears.textContent = 'Не покриває';
+    outYield.textContent = 'Після відрахувань річний дохід не додатний.';
+    split.hidden = true;
+    outWhy.textContent = 'За введеними умовами після простою, витрат і податків річної оренди не вистачає, щоб рахувати окупність. Перевірте місяці простою, витрати й ставки. Без відрахувань окупність становила б ' +
+      fmtDec(grossYears, 1) + ' ' + yearsWord(grossYears) + '.';
+    return;
+  }
+
+  const netYears = priceUah / netYear;
+  const netYield = netYear / priceUah * 100;
+  outYears.textContent = fmtDec(netYears, 1) + ' ' + yearsWord(netYears);
+  outYield.textContent = 'З відрахуваннями річна дохідність - ' + fmtDec(netYield, 1) + '%';
+  split.hidden = false;
+  split.innerHTML =
+    '<div><div class="k">Без відрахувань</div><div class="v">' + fmtDec(grossYears, 1) + ' ' + yearsWord(grossYears) + ', ' + fmtDec(grossYield, 1) + '%</div></div>' +
+    '<div><div class="k">З відрахуваннями</div><div class="v">' + fmtDec(netYears, 1) + ' ' + yearsWord(netYears) + ', ' + fmtDec(netYield, 1) + '%</div></div>' +
+    '<div><div class="k">Оренда за рік (після простою)</div><div class="v">' + fmtMoneyUah(received) + '</div></div>' +
+    '<div><div class="k">Витрати і податок</div><div class="v">' + fmtMoneyUah(exp + tax) + '</div></div>';
+  outWhy.textContent = 'Ціна ' + fmtUsd(price) + ' - це ' + fmtMoneyUah(priceUah) +
+    ' за курсом ' + fmtDec(rate, 4) + '. Без відрахувань оренда покрила б її за ' + fmtDec(grossYears, 1) +
+    ' ' + yearsWord(grossYears) + '. Після простою (' + fmtDec(idle, idle % 1 ? 1 : 0) +
+    ' міс.), витрат ' + fmtMoneyUah(exp) + ' і податку ' + fmtMoneyUah(tax) +
+    ' чистий річний дохід - ' + fmtMoneyUah(netYear) + ', окупність - ' + fmtDec(netYears, 1) +
+    ' ' + yearsWord(netYears) + '. Це ціни в оголошеннях, не ціни угод.';
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyPreset(btn.dataset.preset);
+    calc();
+  });
+});
+
+[['price','int'],['rent','int'],['exp','int'],['idle','int'],['rate','rate'],['pdfo','pct'],['military','pct']].forEach(([id, kind]) => {
+  const el = $(id);
+  el.addEventListener('input', calc);
+  el.addEventListener('blur', () => { formatField(el, kind); calc(); });
+});
+
+function toggleBox(checkId, boxId) {
+  const on = $(checkId).checked;
+  $(boxId).hidden = !on;
+  calc();
+}
+$('use-idle').addEventListener('change', () => toggleBox('use-idle', 'idle-box'));
+$('use-exp').addEventListener('change', () => toggleBox('use-exp', 'exp-box'));
+$('use-tax').addEventListener('change', () => toggleBox('use-tax', 'tax-box'));
+
+const q = new URLSearchParams(location.search).get('rooms');
+const start = (q === '1' || q === '2' || q === '3' || q === 'custom') ? q : '1';
+applyPreset(start);
+if (!String($('rate').value).trim()) $('rate').value = fmtDec(RATE_DEFAULT, 4);
+calc();
+}
+</script>
+<script src="site.js"></script>
+</body>
+</html>
