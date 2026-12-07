@@ -180,12 +180,11 @@ a.post .more{display:inline-block;font-weight:600;margin-top:10px;color:var(--na
 a.post .thumb{width:104px;height:132px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);background:var(--soft);max-width:none}
 a.post .body{min-width:0}
 a.post .body p{margin:0}
-figure.slide{margin:18px 0 0;max-width:min(440px,100%)}
+figure.slide{margin:28px auto 0;width:100%;max-width:900px}
 figure.slide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;background:var(--soft);box-shadow:var(--shadow)}
 .block{display:grid;gap:18px;align-items:start}
-.band>.wrap:has(>figure.slide):not(:has(table)){display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,300px);gap:8px 32px;align-items:start}
-.band>.wrap:has(>figure.slide):not(:has(table))>*:not(figure){grid-column:1}
-.band>.wrap:has(>figure.slide):not(:has(table))>figure.slide{grid-column:2;grid-row:1/span 8;margin:4px 0 0;max-width:none}
+/* слайди оглядів: на всю ширину сторінки, щоб текст на них читався */
+.block.has-slide{grid-template-columns:minmax(0,1fr)}
 
 /* герой внутрішніх сторінок: текст і дзвінок поруч */
 main>.band:first-child>.wrap:has(>.cta){display:grid;grid-template-columns:minmax(0,1.45fr) minmax(220px,.62fr);gap:8px 28px;align-items:center}
@@ -265,14 +264,8 @@ main>.band:first-child>.wrap:has(>.cta)>.cta span{font-size:14px;color:var(--mut
   .grid3,.duo,.split,.calc{grid-template-columns:minmax(0,1fr)}
   .tiles{grid-template-columns:1fr 1fr}
   .res{position:static}
-  .band>.wrap:has(>figure.slide):not(:has(table)),
   main>.band:first-child>.wrap:has(>.cta){display:block}
   main>.band:first-child>.wrap:has(>.cta)>.cta{margin-top:8px}
-  .block.has-slide{grid-template-columns:minmax(0,1fr)}
-}
-@media(min-width:900px){
-  .block.has-slide{grid-template-columns:minmax(0,1fr) minmax(180px,280px)}
-  .block.has-slide figure.slide{margin:0;max-width:none}
 }
 @media(max-width:760px){
   .hero{grid-template-columns:minmax(0,1fr);gap:14px}
