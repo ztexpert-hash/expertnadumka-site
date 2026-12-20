@@ -44,6 +44,7 @@
     <button class="tab" type="button" data-preset="custom" aria-pressed="false">Своє значення</button>
    </div>
    <p class="preset-note" id="preset-note"></p>
+   <div class="live" aria-hidden="true"><span>Окупність</span><b id="live-t">—</b><a href="#r-years" tabindex="-1">деталі</a></div>
 
    <div class="fld">
     <label for="price">Ціна продажу в оголошенні, USD</label>
@@ -65,6 +66,7 @@
     <div class="subfld" id="idle-box" hidden>
      <label for="idle" class="lbl">Місяців без орендаря</label>
      <input id="idle" inputmode="decimal" autocomplete="off" value="1">
+     <p class="hint bad" id="idle-chk" aria-live="polite"></p>
      <p class="hint">Від 0 до 12. За ці місяці орендної плати в розрахунку немає.</p>
     </div>
     <label class="chk"><input type="checkbox" id="use-exp"> Щорічні витрати</label>
@@ -149,6 +151,19 @@ const num = v => {
   const x = parseFloat(String(v).replace(/\s/g, '').replace(',', '.'));
   return Number.isFinite(x) ? x : NaN;
 };
+/* Сума з будь-яким записом: 54 000, 54,000, 54.000. Один роздільник і рівно 3 цифри після нього - це тисячі. */
+const parseMoney = v => {
+  let s = String(v).replace(/[\s\u00a0\u202f\u2009']/g, '').replace(/^[^\d.,-]+/, '');
+  const m = s.match(/^-?[\d.,]*\d[\d.,]*/);
+  if (!m) return NaN;
+  s = m[0];
+  const seps = s.replace(/[^.,]/g, ''), last = Math.max(s.lastIndexOf('.'), s.lastIndexOf(','));
+  if (seps.includes('.') && seps.includes(',')) s = s.slice(0, last).replace(/[.,]/g, '') + '.' + s.slice(last + 1);
+  else if (seps.length > 1 || (seps.length === 1 && s.length - last - 1 === 3)) s = s.replace(/[.,]/g, '');
+  else s = s.replace(',', '.');
+  return Number(s);
+};
+const MONEY = ['price', 'rent', 'exp'];
 const fmtInt = n => Math.round(n).toLocaleString('uk-UA').replace(/[\u00a0\u202f\u2009]/g, ' ');
 const fmtDec = (n, d) => n.toLocaleString('uk-UA', {minimumFractionDigits: d, maximumFractionDigits: d}).replace(/[\u00a0\u202f\u2009]/g, ' ');
 const fmtMoneyUah = n => fmtInt(n) + ' грн';
@@ -163,7 +178,7 @@ function setPressed(group, value) {
 }
 
 function formatField(el, kind) {
-  const v = num(el.value);
+  const v = MONEY.includes(el.id) ? parseMoney(el.value) : num(el.value);
   if (!Number.isFinite(v)) return;
   if (kind === 'rate') el.value = fmtDec(v, 4);
   else if (kind === 'pct') el.value = String(v).replace('.', ',');
@@ -181,11 +196,13 @@ function applyPreset(key) {
   const p = PRESETS[key];
   $('price').value = fmtInt(p.price);
   $('rent').value = fmtInt(p.rent);
+  ['price', 'rent'].forEach(id => { const c = $(id + '-chk'); if (c) c.textContent = ''; $(id).removeAttribute('aria-invalid'); });
   if (!String($('rate').value).trim()) $('rate').value = fmtDec(RATE_DEFAULT, 4);
   note.textContent = 'Медіана ' + p.label + ': продаж ' + fmtUsd(p.price) + ' (n = ' + fmtInt(p.nSale) + '), оренда ' + fmtMoneyUah(p.rent) + ' на місяць (n = ' + fmtInt(p.nRent) + ').';
 }
 
 function yearsWord(y) {
+  if (Math.round(y * 10) % 10 !== 0) return 'року'; /* дробове число: 20,7 року */
   const n = Math.round(y);
   const m10 = n % 10, m100 = n % 100;
   if (m10 === 1 && m100 !== 11) return 'рік';
@@ -194,15 +211,16 @@ function yearsWord(y) {
 }
 
 function calc() {
-  const price = num($('price').value);
-  const rent = num($('rent').value);
+  const price = parseMoney($('price').value);
+  const rent = parseMoney($('rent').value);
   const rate = num($('rate').value);
   const useIdle = $('use-idle').checked;
   const useExp = $('use-exp').checked;
   const useTax = $('use-tax').checked;
   let idle = useIdle ? num($('idle').value) : 0;
-  let exp = useExp ? num($('exp').value) : 0;
+  let exp = useExp ? parseMoney($('exp').value) : 0;
   if (!Number.isFinite(idle) || idle < 0) idle = 0;
+  $('idle-chk').textContent = idle > 12 || num($('idle').value) > 12 ? 'У році 12 місяців, тому рахуємо 12.' : '';
   if (idle > 12) idle = 12;
   if (!Number.isFinite(exp) || exp < 0) exp = 0;
   const pdfo = useTax ? num($('pdfo').value) : 0;
@@ -283,10 +301,25 @@ document.querySelectorAll('.tab').forEach(btn => {
   });
 });
 
+/* Підказка під полем, якщо запис не схожий на число. */
+function echo(el) {
+  const raw = el.value.trim();
+  const x = MONEY.includes(el.id) ? parseMoney(raw) : num(raw);
+  const bad = raw !== '' && !(x >= 0);
+  let p = $(el.id + '-chk');
+  if (!p) { p = document.createElement('p'); p.className = 'hint bad'; p.id = el.id + '-chk'; p.setAttribute('aria-live', 'polite'); el.after(p); }
+  el.setAttribute('aria-invalid', bad);
+  p.textContent = bad ? 'Не схоже на число. Впишіть цифрами, наприклад 54 000' : '';
+}
 [['price','int'],['rent','int'],['exp','int'],['idle','int'],['rate','rate'],['pdfo','pct'],['military','pct']].forEach(([id, kind]) => {
   const el = $(id);
-  el.addEventListener('input', calc);
-  el.addEventListener('blur', () => { formatField(el, kind); calc(); });
+  el.addEventListener('input', () => {
+    /* Своя сума більше не медіана: перемикаємо на «Своє значення», щоб підпис не вводив в оману. */
+    if ((id === 'price' || id === 'rent') && preset !== 'custom') applyPreset('custom');
+    if (id !== 'idle') echo(el);
+    calc();
+  });
+  el.addEventListener('blur', () => { formatField(el, kind); if (id !== 'idle') echo(el); calc(); });
 });
 
 function toggleBox(checkId, boxId) {
@@ -301,6 +334,7 @@ $('use-tax').addEventListener('change', () => toggleBox('use-tax', 'tax-box'));
 const q = new URLSearchParams(location.search).get('rooms');
 const start = (q === '1' || q === '2' || q === '3' || q === 'custom') ? q : '1';
 applyPreset(start);
+new MutationObserver(() => { $('live-t').textContent = $('r-years').textContent; }).observe($('r-years'), {childList: true, characterData: true, subtree: true});
 if (!String($('rate').value).trim()) $('rate').value = fmtDec(RATE_DEFAULT, 4);
 calc();
 }

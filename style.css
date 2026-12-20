@@ -220,6 +220,9 @@ main>.band:first-child>.wrap:has(>.cta)>.cta span{font-size:14px;color:var(--mut
 .money input{flex:1 1 auto;min-width:0;width:auto}
 .money select,.money .lbl{width:auto;flex:none;margin:0}
 .res{position:sticky;top:92px}
+.hint.bad{color:var(--rust);font-weight:600}
+.fld input[aria-invalid=true]{border-color:var(--rust)}
+.live{display:none}
 .sub{color:var(--mute);font-size:15px;margin:.25em 0 .8em}
 .why{font-size:14.5px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin:12px 0 0}
 .cta2{margin-top:14px;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
@@ -266,6 +269,9 @@ main>.band:first-child>.wrap:has(>.cta)>.cta span{font-size:14px;color:var(--mut
   .grid3,.duo,.split,.calc{grid-template-columns:minmax(0,1fr)}
   .tiles{grid-template-columns:1fr 1fr}
   .res{position:static}
+  .live{display:flex;position:sticky;top:68px;z-index:5;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--navyfill);color:#fff;font-size:14px;box-shadow:var(--shadow)}
+  .live b{font-family:var(--serif);font-size:20px;font-variant-numeric:tabular-nums}
+  .live a{color:#fff;white-space:nowrap}
   .band>.wrap:has(>figure.slide):not(:has(table)),
   main>.band:first-child>.wrap:has(>.cta){display:block}
   main>.band:first-child>.wrap:has(>.cta)>.cta{margin-top:8px}
@@ -315,7 +321,7 @@ main>.band:first-child>.wrap:has(>.cta)>.cta span{font-size:14px;color:var(--mut
 .burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 @media print{
-  .top,.callbar,.burger,.skip{display:none!important}
+  .top,.callbar,.burger,.skip,.live{display:none!important}
   body{padding:0!important;background:#fff;color:#000}
   .band,.band.soft,.foot{background:#fff}
   a{color:#000}
