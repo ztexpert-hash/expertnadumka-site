@@ -20,8 +20,10 @@
 .dp .lead{max-width:62ch}
 #result,#step2,#step1,.dp-deal h2{scroll-margin-top:84px}
 .steps-nav{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 18px;font-size:14px;color:var(--mute)}
-.steps-nav li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
-.steps-nav li.on{border-color:transparent;background:var(--navyfill);color:#fff;font-weight:600}
+.steps-nav li{padding:4px 0;border-bottom:3px solid var(--line)}
+.steps-nav li+li::before{content:"→";margin:0 8px 0 0;color:var(--mute)}
+.steps-nav li.on{border-bottom-color:var(--navy);color:var(--ink);font-weight:700}
+.donecount{font-weight:600;color:var(--teal);margin:0 0 8px}
 .deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:12px}
 .deal{border:1px solid var(--line);background:var(--card);padding:16px 18px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:18px;box-shadow:var(--shadow)}
 .deal:hover,.deal:focus-visible{background:var(--soft);outline:3px solid var(--rust);outline-offset:2px}
